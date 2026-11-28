@@ -119,11 +119,31 @@
   // vídeos em loop só tocam quando visíveis
   const vids = $$('video[data-auto], .hero-video video');
   const ovid = new IntersectionObserver(es => es.forEach(e => {
-    if (reduz) { e.target.pause(); return; }
+    if (reduz || e.target.dataset.pausadoPeloUsuario === '1') { e.target.pause(); return; }
     if (e.isIntersecting) { if (e.target.preload === 'none') e.target.preload = 'auto'; e.target.play().catch(() => {}); }
     else e.target.pause();
   }), { threshold: .25 });
   vids.forEach(v => ovid.observe(v));
+
+  // botão acessível de pausar/reproduzir nos vídeos do topo
+  $$('.hero-video').forEach(fig => {
+    const v = $('video', fig); if (!v) return;
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'hero-video-pausa';
+    const marcar = parado => {
+      b.setAttribute('aria-pressed', String(parado));
+      b.setAttribute('aria-label', parado ? 'Reproduzir vídeo' : 'Pausar vídeo');
+      b.textContent = parado ? '▶' : '❚❚';
+    };
+    marcar(reduz);
+    b.addEventListener('click', () => {
+      const parar = !v.paused;
+      v.dataset.pausadoPeloUsuario = parar ? '1' : '0';
+      if (parar) v.pause(); else v.play().catch(() => {});
+      marcar(parar);
+    });
+    fig.appendChild(b);
+  });
 
   // demonstrações interativas: carregam sob demanda
   const demos = $('[data-demos]');
