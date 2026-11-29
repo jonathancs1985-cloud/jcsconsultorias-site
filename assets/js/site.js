@@ -161,7 +161,7 @@
       aviso.className = 'demo-carregando'; aviso.textContent = 'Carregando a demonstração…';
       capa.hidden = true; palco.append(aviso);
       const f = document.createElement('iframe');
-      f.src = b.dataset.carregar; f.title = capa.querySelector('h3').textContent; f.loading = 'eager'; f.allowFullscreen = true;
+      f.src = b.dataset.carregar; f.title = b.dataset.titulo || capa.querySelector('h3').textContent; f.loading = 'eager'; f.allowFullscreen = true;
       f.addEventListener('load', () => aviso.remove());
       palco.append(f);
     }));
