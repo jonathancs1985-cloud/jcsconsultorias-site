@@ -360,7 +360,7 @@ FORM: diagrama linear rodoviário (1º da lista), encenação "leitura em campo"
   <div class="secao-in">
     <div class="cabeca">
       <h2 id="demo-titulo">Experimente com dados reais</h2>
-      <p>Sete demonstrações navegáveis, direto no navegador. Os dados de campo, da malha e de pedágios são reais; as telas de fiscalização usam dados simulados quando indicado.</p>
+      <p>Seis demonstrações navegáveis, direto no navegador. Os dados de campo, da malha e de pedágios são reais; as telas de fiscalização usam dados simulados quando indicado.</p>
     </div>
     <div class="demos" data-demos>
       <div class="demo-abas" role="tablist" aria-label="Demonstrações interativas">
@@ -369,8 +369,7 @@ FORM: diagrama linear rodoviário (1º da lista), encenação "leitura em campo"
         <button role="tab" aria-selected="false" data-demo-id="tripcost">Simulador TripCost Pro</button>
         <button role="tab" aria-selected="false" data-demo-id="powerbi">Power BI · pedágios e postos</button>
         <button role="tab" aria-selected="false" data-demo-id="rcr">Classificação RCR 04</button>
-        <button role="tab" aria-selected="false" data-demo-id="icm">ICM DNIT · retigráfico e evidências</button>
-        <button role="tab" aria-selected="false" data-demo-id="d01">Avanço físico de obras · D01</button>
+        <button role="tab" aria-selected="false" data-demo-id="mensais">Relatórios mensais · Produtos C e D</button>
       </div>
       <div class="demo-palco" id="demoPalco">
         <div class="demo-capa" data-capa="e03">
@@ -409,24 +408,25 @@ FORM: diagrama linear rodoviário (1º da lista), encenação "leitura em campo"
             <a class="link-claro" href="https://app.powerbi.com/view?r=eyJrIjoiYzMwMzY1MzMtNDc5NC00ZGJkLWI5OWUtMzdjMTU2Njk0NzYyIiwidCI6IjY5ZWIxZDAzLTNjOTktNDkxMS1hMWMwLTE5OTY2NmNjNjMzNSJ9&amp;embedImagePlaceholder=true" target="_blank" rel="noopener">Abrir no Power BI ↗</a>
           </div>
         </div>
-        <div class="demo-capa" data-capa="icm" hidden>
-          <img src="assets/img/icm-dnit-demo.webp" alt="" loading="lazy" width="1440" height="798">
-          <div>
-            <h3>ICM DNIT por quilômetro, a partir de vídeos de campo</h3>
-            <p>Inventário georreferenciado dos vídeos, mapa de cobertura por sentido, retigráfico da rodovia, regras da Resolução DNIT nº 6/2025, achados da IA aguardando validação humana e relatórios em PDF, Word e Excel.</p>
-            <p><strong>Dados anonimizados: rodovias, km, coordenadas e concessionária fictícios.</strong></p>
-            <button class="btn btn-verde" data-carregar="demonstracao/icm-dnit/index.html">Carregar a demonstração</button>
-            <a class="link-claro" href="demonstracao/icm-dnit/index.html" target="_blank" rel="noopener">Abrir em tela cheia ↗</a>
-          </div>
-        </div>
-        <div class="demo-capa" data-capa="d01" hidden>
+        <div class="demo-capa" data-capa="mensais" hidden>
           <img src="assets/img/d01-obras-demo.webp" alt="" loading="lazy" width="1440" height="798">
           <div>
-            <h3>Avanço físico de obras e investimentos, mês a mês</h3>
-            <p>Previsto × realizado por competência, índice de desempenho físico, situação e desvio de cada obra, eventograma, pontos de atenção e ponderação por peso igual ou pelo Fator D.</p>
-            <p><strong>Dados anonimizados: concessionária, rodovias, km e localidades fictícios.</strong></p>
-            <button class="btn btn-verde" data-carregar="demonstracao/d01-obras/index.html">Carregar a demonstração</button>
-            <a class="link-claro" href="demonstracao/d01-obras/index.html" target="_blank" rel="noopener">Abrir em tela cheia ↗</a>
+            <h3>Relatórios mensais · Produtos C e D</h3>
+            <p>Os relatórios mensais da verificação independente, com as telas reais do sistema. <strong>Dados anonimizados: concessionária, rodovias, km, coordenadas e localidades fictícios.</strong></p>
+            <div class="demo-mensais">
+              <section>
+                <h4>Produto C · ICM DNIT</h4>
+                <p>Vídeos de campo, mapa de cobertura, retigráfico, evidências da IA e relatórios em PDF, Word e Excel.</p>
+                <button class="btn btn-verde" data-carregar="demonstracao/icm-dnit/index.html" data-titulo="Relatórios mensais · Produto C · ICM DNIT">Carregar o Produto C</button>
+                <a class="link-claro" href="demonstracao/icm-dnit/index.html" target="_blank" rel="noopener">Abrir em tela cheia ↗</a>
+              </section>
+              <section>
+                <h4>Produto D · Avanço físico de obras</h4>
+                <p>Previsto × realizado por competência, situação de cada obra, eventograma e previsão do Fator D.</p>
+                <button class="btn btn-verde" data-carregar="demonstracao/d01-obras/index.html" data-titulo="Relatórios mensais · Produto D · Avanço físico de obras">Carregar o Produto D</button>
+                <a class="link-claro" href="demonstracao/d01-obras/index.html" target="_blank" rel="noopener">Abrir em tela cheia ↗</a>
+              </section>
+            </div>
           </div>
         </div>
         <div class="demo-capa" data-capa="rcr" hidden>
