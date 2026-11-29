@@ -331,3 +331,10 @@ p{margin:0;text-wrap:pretty}
 .app-videos-grade video{width:100%;aspect-ratio:540/1158;border-radius:22px;background:var(--marinho-950);box-shadow:var(--sombra);display:block}
 .app-videos-grade figcaption{margin-top:10px;font-size:14px;color:var(--tinta-2)}
 @media (max-width:640px){.app-videos-grade{grid-template-columns:minmax(0,320px)}}
+.demo-anuais{grid-template-columns:repeat(3,minmax(0,1fr))}
+.demo-capa[data-capa=anuais] .demo-mensais section{padding:12px 14px;gap:8px}
+.demo-capa[data-capa=anuais] .demo-mensais p{font-size:13px}
+.demo-capa[data-capa=mensais] .demo-mensais{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.demo-anuais,.demo-capa[data-capa=mensais] .demo-mensais{grid-template-columns:minmax(0,1fr)}.demo-capa[data-capa=anuais]>div{top:0;overflow-y:auto;justify-content:flex-start;padding:22px 18px 18px;gap:10px;background:rgba(5,26,44,.95)}.demo-capa[data-capa=anuais] .demo-mensais p{display:none}}
+.demo-capa[data-capa=anuais]>div{top:0;overflow-y:auto;justify-content:flex-start;padding-top:22px;gap:10px}
+.demo-capa[data-capa=anuais]>div>p{font-size:14px;max-width:1100px}

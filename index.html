@@ -360,11 +360,12 @@ FORM: diagrama linear rodoviário (1º da lista), encenação "leitura em campo"
   <div class="secao-in">
     <div class="cabeca">
       <h2 id="demo-titulo">Experimente com dados reais</h2>
-      <p>Cinco demonstrações navegáveis, direto no navegador. Os dados de campo, da malha e de pedágios são reais; as telas de fiscalização usam dados simulados quando indicado.</p>
+      <p>Seis demonstrações navegáveis, direto no navegador. Os dados de campo, da malha e de pedágios são reais; as telas de fiscalização usam dados simulados quando indicado.</p>
     </div>
     <div class="demos" data-demos>
       <div class="demo-abas" role="tablist" aria-label="Demonstrações interativas">
-        <button role="tab" aria-selected="true" data-demo-id="mensais">Relatórios mensais · Produtos C, D e E</button>
+        <button role="tab" aria-selected="true" data-demo-id="anuais">Monitoração anual · C01 a C09</button>
+        <button role="tab" aria-selected="false" data-demo-id="mensais">Relatórios mensais · Produtos C, D e E</button>
         <button role="tab" aria-selected="false" data-demo-id="artesp">Fiscalização automatizada · protótipo</button>
         <button role="tab" aria-selected="false" data-demo-id="tripcost">Simulador TripCost Pro</button>
         <button role="tab" aria-selected="false" data-demo-id="powerbi">Power BI · pedágios e postos</button>
@@ -398,7 +399,70 @@ FORM: diagrama linear rodoviário (1º da lista), encenação "leitura em campo"
             <a class="link-claro" href="https://app.powerbi.com/view?r=eyJrIjoiYzMwMzY1MzMtNDc5NC00ZGJkLWI5OWUtMzdjMTU2Njk0NzYyIiwidCI6IjY5ZWIxZDAzLTNjOTktNDkxMS1hMWMwLTE5OTY2NmNjNjMzNSJ9&amp;embedImagePlaceholder=true" target="_blank" rel="noopener">Abrir no Power BI ↗</a>
           </div>
         </div>
-        <div class="demo-capa" data-capa="mensais">
+        <div class="demo-capa" data-capa="anuais">
+          <img src="assets/img/c01-c09-demo.webp" alt="" loading="lazy" width="1440" height="798">
+          <div>
+            <h3>Monitoração anual · Produtos C01 a C09</h3>
+            <p>A auditoria dos Informes de Manutenção, disciplina por disciplina, com as telas reais do sistema: conformidade por indicador e exigência do PER, resultado por segmento homogêneo, registros do informe até o campo, relatórios de monitoração e mapa da disciplina. <strong>Dados reais anonimizados: concessionária, rodovias, km e coordenadas fictícios.</strong></p>
+            <div class="demo-mensais demo-anuais">
+              <section>
+                <h4>C01 · Pavimento</h4>
+                <p>IRI, FWD, flecha, trincas, IGG, ICP e aderência por segmento homogêneo.</p>
+                <button class="btn btn-verde" data-carregar="demonstracao/c01-c09-monitoracao/c01.html" data-titulo="Monitoração anual · C01 · Pavimento">Carregar o C01</button>
+                <a class="link-claro" href="demonstracao/c01-c09-monitoracao/c01.html" target="_blank" rel="noopener">Abrir em tela cheia ↗</a>
+              </section>
+              <section>
+                <h4>C02 · Sinalização e segurança</h4>
+                <p>Sinalização horizontal e vertical, defensas e dispositivos de segurança.</p>
+                <button class="btn btn-verde" data-carregar="demonstracao/c01-c09-monitoracao/c02.html" data-titulo="Monitoração anual · C02 · Sinalização e segurança">Carregar o C02</button>
+                <a class="link-claro" href="demonstracao/c01-c09-monitoracao/c02.html" target="_blank" rel="noopener">Abrir em tela cheia ↗</a>
+              </section>
+              <section>
+                <h4>C03 · Obras de arte especiais</h4>
+                <p>Pontes e viadutos com a avaliação de cada OAE.</p>
+                <button class="btn btn-verde" data-carregar="demonstracao/c01-c09-monitoracao/c03.html" data-titulo="Monitoração anual · C03 · Obras de arte especiais">Carregar o C03</button>
+                <a class="link-claro" href="demonstracao/c01-c09-monitoracao/c03.html" target="_blank" rel="noopener">Abrir em tela cheia ↗</a>
+              </section>
+              <section>
+                <h4>C04 · Terraplenos e contenções</h4>
+                <p>Taludes, aterros e estruturas de contenção.</p>
+                <button class="btn btn-verde" data-carregar="demonstracao/c01-c09-monitoracao/c04.html" data-titulo="Monitoração anual · C04 · Terraplenos e contenções">Carregar o C04</button>
+                <a class="link-claro" href="demonstracao/c01-c09-monitoracao/c04.html" target="_blank" rel="noopener">Abrir em tela cheia ↗</a>
+              </section>
+              <section>
+                <h4>C05 · Drenagem e OAC</h4>
+                <p>Dispositivos de drenagem e obras de arte corrente.</p>
+                <button class="btn btn-verde" data-carregar="demonstracao/c01-c09-monitoracao/c05.html" data-titulo="Monitoração anual · C05 · Drenagem e OAC">Carregar o C05</button>
+                <a class="link-claro" href="demonstracao/c01-c09-monitoracao/c05.html" target="_blank" rel="noopener">Abrir em tela cheia ↗</a>
+              </section>
+              <section>
+                <h4>C06 · Canteiro e faixa de domínio</h4>
+                <p>Roçada, acessos, cercas e ocupações da faixa de domínio.</p>
+                <button class="btn btn-verde" data-carregar="demonstracao/c01-c09-monitoracao/c06.html" data-titulo="Monitoração anual · C06 · Canteiro e faixa de domínio">Carregar o C06</button>
+                <a class="link-claro" href="demonstracao/c01-c09-monitoracao/c06.html" target="_blank" rel="noopener">Abrir em tela cheia ↗</a>
+              </section>
+              <section>
+                <h4>C07 · Edificações</h4>
+                <p>Edificações e instalações operacionais.</p>
+                <button class="btn btn-verde" data-carregar="demonstracao/c01-c09-monitoracao/c07.html" data-titulo="Monitoração anual · C07 · Edificações">Carregar o C07</button>
+                <a class="link-claro" href="demonstracao/c01-c09-monitoracao/c07.html" target="_blank" rel="noopener">Abrir em tela cheia ↗</a>
+              </section>
+              <section>
+                <h4>C08 · Sistemas elétricos</h4>
+                <p>Iluminação e sistemas elétricos.</p>
+                <button class="btn btn-verde" data-carregar="demonstracao/c01-c09-monitoracao/c08.html" data-titulo="Monitoração anual · C08 · Sistemas elétricos">Carregar o C08</button>
+                <a class="link-claro" href="demonstracao/c01-c09-monitoracao/c08.html" target="_blank" rel="noopener">Abrir em tela cheia ↗</a>
+              </section>
+              <section>
+                <h4>C09 · Túneis</h4>
+                <p>Operação, conservação e segurança dos túneis.</p>
+                <button class="btn btn-verde" data-carregar="demonstracao/c01-c09-monitoracao/c09.html" data-titulo="Monitoração anual · C09 · Túneis">Carregar o C09</button>
+                <a class="link-claro" href="demonstracao/c01-c09-monitoracao/c09.html" target="_blank" rel="noopener">Abrir em tela cheia ↗</a>
+              </section>
+            </div>
+          </div>
+        </div>
+        <div class="demo-capa" data-capa="mensais" hidden>
           <img src="assets/img/d01-obras-demo.webp" alt="" loading="lazy" width="1440" height="798">
           <div>
             <h3>Relatórios mensais · Produtos C, D e E</h3>
