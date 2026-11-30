@@ -32,6 +32,8 @@ p{margin:0;text-wrap:pretty}
 .btn-acesso:hover{border-color:var(--verde);color:var(--verde)}
 .acesso-sistema{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:22px 0 8px}
 .acesso-sistema span{font-size:14.5px;opacity:.8}
+.btn-linha-escura{border-color:var(--marinho-900);color:var(--marinho-900);background:transparent}
+.btn-linha-escura:hover{background:var(--marinho-900);color:#fff}
 .menu a{white-space:nowrap}
 .menu a.btn{padding:0 18px}
 .menu a.btn-claro,.menu a.btn-claro:visited{color:var(--marinho-900)}
@@ -289,7 +291,7 @@ p{margin:0;text-wrap:pretty}
   .etapas{grid-template-columns:repeat(3,1fr);row-gap:40px;border-top:0}
   .etapas li{border-top:2px solid var(--azul)}
 }
-@media (max-width:1520px){
+@media (max-width:1600px){
   .menu-botao{display:flex}
   .menu{position:fixed;inset:72px 0 auto 0;max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px);overflow-y:auto;overscroll-behavior:contain;flex-direction:column;align-items:stretch;gap:0;padding:12px 28px 28px;background:rgba(5,26,44,.98);border-bottom:1px solid var(--regra-escura);transform:translateY(-12px);opacity:0;visibility:hidden;transition:opacity .3s var(--ease),transform .3s var(--ease),visibility .3s}
   .menu.aberto{opacity:1;visibility:visible;transform:none}
