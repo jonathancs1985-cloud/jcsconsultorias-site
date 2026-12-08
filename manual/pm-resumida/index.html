@@ -582,7 +582,8 @@ lista.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retu
 $('listaFichas').addEventListener('click',e=>{const b=e.target.closest('button.verDemo');if(!b)return;selDemo(D.length+(+b.dataset.demo),true)});
 const CL={'-':'',i:'inp',p:'par',f:'frm',r:'res'};
 function classe(cl,ci){if(cl==='h')return '';if(cl==='p'||cl==='par')return 'par';if(cl==='f')return 'frm';if(cl==='r')return 'res';if(cl.includes('|'))return CL[cl.split('|')[ci]]||'';const m=/^([ip])(\d+)f(\d+)$/.exec(cl);if(m)return ci<+m[2]?(m[1]==='i'?'inp':'par'):'frm';return ''}
-function render(animar){const d=TODAS[di],p=d.p[pi];$('pArq').textContent='PM - resumida.xlsm · '+d.t;$('pPasso').textContent='passo '+(pi+1)+' de '+d.p.length;$('pRef').textContent=p.ref;$('pFx').textContent=p.fx;
+function rotProx(){const fim=pi>=TODAS[di].p.length-1;$('bProx').textContent=fim&&di<TODAS.length-1?'Próxima aba ▶':'Próximo';$('bAnt').textContent=pi===0&&di>0?'◀ Aba anterior':'Anterior'}
+function render(animar){rotProx();const d=TODAS[di],p=d.p[pi];$('pArq').textContent='PM - resumida.xlsm · '+d.t;$('pPasso').textContent='passo '+(pi+1)+' de '+d.p.length;$('pRef').textContent=p.ref;$('pFx').textContent=p.fx;
 const abas=[...new Set([p.a,...ABAS_BAR])];
 $('pAbas').innerHTML=abas.slice(0,8).map(a=>'<span class="'+(a===p.a?'on':'')+'">'+esc(a)+'</span>').join('');
 const rows=p.rows.map(r=>r.slice());
@@ -600,8 +601,8 @@ function voz(txt,fim){txt=falado(txt);try{const s=window.speechSynthesis;if(!s)t
 function tocar(){if(!tocando)return;render(true);voz(TODAS[di].p[pi].say,()=>{if(!tocando)return;if(pi<TODAS[di].p.length-1){pi++;timer=setTimeout(tocar,600)}else{parar()}})}
 function parar(){tocando=false;clearTimeout(timer);try{speechSynthesis.cancel()}catch(e){}$('bPlay').textContent='Reproduzir com narração'}
 $('bPlay').addEventListener('click',()=>{if(tocando){parar();render(false);return}tocando=true;$('bPlay').textContent='Pausar';tocar()});
-$('bProx').addEventListener('click',()=>{parar();if(pi<TODAS[di].p.length-1)pi++;render(false)});
-$('bAnt').addEventListener('click',()=>{parar();if(pi>0)pi--;render(false)});
+$('bProx').addEventListener('click',()=>{parar();if(pi<TODAS[di].p.length-1){pi++;render(false)}else if(di<TODAS.length-1){selDemo(di+1,false)}});
+$('bAnt').addEventListener('click',()=>{parar();if(pi>0){pi--;render(false)}else if(di>0){selDemo(di-1,false);pi=TODAS[di].p.length-1;render(false)}});
 document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight'&&document.activeElement.closest('#player')){$('bProx').click()}if(e.key==='ArrowLeft'&&document.activeElement.closest('#player')){$('bAnt').click()}});
 render(false);
 }
