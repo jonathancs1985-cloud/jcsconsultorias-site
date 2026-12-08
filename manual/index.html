@@ -38,6 +38,15 @@ a{color:var(--azul-t)}
 .capa p{margin:8px 0 0;color:#cfe0ee;max-width:80ch}
 .capa .numeros{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .capa .numeros span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 12px;font-size:14px}
+.capa .faixa{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:16px}
+.capa .faixa .numeros{margin-top:0}
+.capa .produtos{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.capa .produtos b{font-size:14px;color:#cfe0ee;font-weight:600}
+.capa .produtos a,.capa .produtos span{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 16px;border-radius:999px;font:700 14px/1 var(--fonte);text-decoration:none}
+.capa .produtos a{background:var(--verde);color:var(--m950)}
+.capa .produtos a:hover{filter:brightness(1.08)}
+.capa .produtos span{border:2px dashed rgba(255,255,255,.35);color:#b9cde0}
+.capa .produtos small{font-weight:500;font-size:12px}
 .corpo{max-width:1440px;margin:0 auto;padding:20px;display:grid;grid-template-columns:320px minmax(0,1fr);gap:22px;align-items:start}
 .indice{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto;background:#fff;border:1px solid var(--regra);border-radius:14px;padding:10px}
 .grupo summary{cursor:pointer;font-weight:800;color:var(--m900);padding:8px 8px;border-radius:8px;display:flex;align-items:baseline;gap:6px;list-style:none;text-align:left}
@@ -114,7 +123,8 @@ blockquote.dica p{margin:0}
   <div class="capa-in">
     <h1>Manual de utilização · RodoviaScan IA</h1>
     <p>Guia de uso do sistema, módulo por módulo, tela por tela e comando por comando, com exemplos das telas reais. É o mesmo conteúdo do manual disponível dentro do sistema.</p>
-    <div class="numeros"><span>15 módulos</span><span>112 tópicos</span><span>Exemplos de tela</span><span>Atualizado em 30/11/2026</span></div>
+    <div class="faixa"><div class="numeros"><span>15 módulos</span><span>112 tópicos</span><span>Exemplos de tela</span><span>Atualizado em 30/11/2026</span></div>
+    <div class="produtos" aria-label="Manuais por produto"><b>Manuais:</b><a href="pm-resumida/">PM resumida</a><span aria-disabled="true">PM completa <small>em preparação</small></span><span aria-disabled="true">Power BI <small>em preparação</small></span></div></div>
   </div>
 </section>
 <div class="corpo">
