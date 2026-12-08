@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manual da PM resumida</title>
+<meta name="description" content="Manual da PM resumida: aba por aba, o que preencher, de onde vem cada dado e como as fórmulas chegam ao nível, à nota e aos pontos. Exemplos fictícios.">
+<link rel="canonical" href="https://jcsconsultorias.com/manuais/pm-resumida/">
+<link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+<meta name="claude:search" content="Manual digital de uso da planilha PM resumida da classificação de concessionárias rodoviárias. Mostra aba por aba o que se preenche, o que é fórmula, de onde vem e para onde vai cada informação, com mapa clicável e demonstrações animadas com narração em voz. Parece um guia de software com telas de planilha simuladas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: manual técnico para quem preenche e confere a PM resumida
+   IDEA placa de rodovia + planilha: cada aba é uma "saída" numa via que leva dos dados à nota
+   PICTURE mapa clicável das 34 abas em 5 camadas (dados → cálculo → níveis → resultado) e o player de demonstração
+   COLOUR asfalto #1d2327, verde de placa #0b6b3a, faixa amarela #ffc21a, branco; células: entrada amarela clara, fórmula cinza
+   TYPE Barlow Condensed (sinalização) + Barlow
+   LAYOUT faixa de asfalto com título e mapa; índice fixo; player; fichas das abas; cadeias por indicador */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12171a);--ink:light-dark(#182024,#e9eef0);--mute:light-dark(#56626a,#9fb0b8);--line:light-dark(#d9e0e4,#2b353b);--card:light-dark(#f5f7f8,#192126);--asf:#1d2327;--verde:#0b6b3a;--verde2:light-dark(#0b6b3a,#3fbf7a);--amar:#ffc21a;--inp:light-dark(#fff4c9,#4a3d10);--frm:light-dark(#eceff1,#263038);--res:light-dark(#dff3e7,#163826);--par:light-dark(#e3ecff,#1d2a48)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:22px}
+a{color:var(--verde2)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--asf);color:#fff;position:relative}
+.top:after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,var(--amar) 0 46px,transparent 46px 74px)}
+.top p{color:#d5dde1;max-width:70ch;margin:.2em 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px;margin:18px 0 22px}
+.kpi{background:#263037;border-radius:8px;padding:10px 14px}.kpi b{display:block;font:700 30px "Barlow Condensed",sans-serif;color:var(--amar)}.kpi span{font-size:14px;color:#c9d3d8}
+.mapa{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:stretch}
+.cam{background:#232b30;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.cam h3{font-size:17px;color:#fff;margin:0 0 4px;display:flex;align-items:center;gap:6px}
+.cam h3 i{font-style:normal;background:var(--amar);color:#1d2327;border-radius:4px;padding:0 6px;font-size:14px}
+.cam a{display:block;text-decoration:none;color:#fff;background:var(--verde);border:1px solid #2f8a59;border-radius:5px;padding:5px 8px;font-size:13.5px;line-height:1.25}
+.cam a:hover,.cam a:focus-visible{background:#0e8248;outline:2px solid var(--amar)}
+.cam a.f{background:#36424a;border-color:#4a5861}.cam a.r{background:#7a5b00;border-color:#a37b00}
+.seta{color:var(--amar);font-size:13px;margin-top:4px}
+nav.idx{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.idx .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);white-space:nowrap}
+nav.idx a{flex:none;text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:6px;font-weight:600;font-size:15px}
+nav.idx a:hover{background:var(--card)}
+.scroll{overflow-x:auto}
+.leg{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:15px;margin:10px 0}
+.leg span{display:inline-flex;align-items:center;gap:6px}.leg i{width:22px;height:16px;border-radius:3px;border:1px solid var(--line);display:inline-block}
+.grid2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:start}
+.player{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.xl-top{background:#217346;color:#fff;padding:6px 12px;font-size:14px;display:flex;justify-content:space-between;gap:8px}
+.fbar{display:flex;gap:8px;align-items:center;padding:6px 10px;border-bottom:1px solid var(--line);font:13.5px ui-monospace,Consolas,monospace;background:var(--bg)}
+.fbar b{min-width:4.5em}.fbar code{overflow-wrap:anywhere}
+.sheet{overflow:auto;height:300px;background:var(--bg)}
+table.xl{border-collapse:collapse;font-size:13.5px;min-width:100%}
+table.xl th,table.xl td{border:1px solid var(--line);padding:4px 7px;white-space:nowrap;text-align:left}
+table.xl th{background:var(--frm);font-weight:600;color:var(--mute);font-size:12.5px}
+table.xl tr.h td{font-weight:600;background:var(--card)}
+td.inp{background:var(--inp)}td.frm{background:var(--frm)}td.res{background:var(--res)}td.par{background:var(--par)}
+td.hl{outline:3px solid var(--amar);outline-offset:-2px}
+td.tp:after{content:"|";animation:pisca .8s steps(1) infinite}
+@keyframes pisca{50%{opacity:0}}
+.tabs{display:flex;gap:2px;overflow-x:auto;background:var(--frm);padding:4px 4px 0}
+.tabs span{flex:none;font-size:12.5px;padding:5px 10px;border-radius:5px 5px 0 0;background:var(--card);color:var(--mute)}
+.tabs span.on{background:var(--bg);color:var(--ink);font-weight:600;border-bottom:3px solid #217346}
+.cap{padding:12px 14px;min-height:96px;font-size:16px;border-top:1px solid var(--line);background:var(--bg)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px;border-top:1px solid var(--line);align-items:center}
+button{font:600 15px Barlow,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.pri{background:var(--verde);color:#fff;border-color:var(--verde)}
+button:focus-visible{outline:3px solid var(--amar)}
+.prog{flex:1;min-width:120px;height:6px;background:var(--line);border-radius:3px;overflow:hidden}.prog i{display:block;height:100%;background:var(--verde2);width:0;transition:width .3s}
+.demos{display:flex;flex-direction:column;gap:8px}
+.demos button{text-align:left;padding:10px 14px;height:auto}.demos button.on{border-color:var(--verde2);box-shadow:inset 4px 0 0 var(--verde2)}
+.demos small{display:block;color:var(--mute);font-weight:400}
+.ficha{border:1px solid var(--line);border-radius:12px;padding:18px;margin:0 0 16px;background:var(--bg)}
+.ficha header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline}
+.tag{font-size:13px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.flux{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
+.flux div{background:var(--card);border-radius:8px;padding:10px 12px;font-size:15px}
+.flux h4{margin:0 0 4px;font-size:14px;color:var(--mute);font-weight:600}
+.flux ul{margin:0;padding-left:18px}
+.cols{margin-top:10px;font-size:15px}
+.cols p{margin:.3em 0}
+.cols .c{display:inline-block;border-radius:4px;padding:1px 6px;margin:2px 2px;font-size:14px}
+.c.inp{background:var(--inp)}.c.frm{background:var(--frm)}.c.par{background:var(--par)}.c.res{background:var(--res)}
+.alerta{border-left:4px solid var(--amar);background:var(--card);padding:8px 12px;border-radius:0 8px 8px 0;margin-top:10px;font-size:15px}
+table.t{border-collapse:collapse;width:100%;font-size:15px}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+table.t th{font-size:14px;color:var(--mute)}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ok{color:var(--verde2);font-weight:600}.no{color:#c0392b;font-weight:600}
+.camtit{display:flex;align-items:center;gap:10px;margin:28px 0 12px}
+.camtit i{font-style:normal;background:var(--amar);color:#1d2327;border-radius:6px;padding:2px 10px;font:700 20px "Barlow Condensed",sans-serif}
+footer{background:var(--asf);color:#c9d3d8;font-size:14px}
+@media(max-width:900px){.mapa{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:minmax(0,1fr)}.flux{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.mapa{grid-template-columns:minmax(0,1fr)}table.t{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute)}}
+@media(prefers-reduced-motion:reduce){td.tp:after{animation:none}.prog i{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<section class="top band">
+<div class="wrap">
+<p style="margin:0 0 6px;font-size:14px"><a href="../" style="color:inherit">← Manuais</a> · <a href="../../" style="color:inherit">JCS Consultorias</a></p>
+<h1>Manual da PM resumida</h1>
+<p>A PM resumida tem 34 abas em cinco camadas. Os dados que você preenche passam pelas abas de cálculo e chegam a uma linha só, <b>Níveis por cenário</b>, que dá o nível, a nota e os pontos de cada indicador. As abas de resultado só leem essa linha. Nenhum nível, nota ou ponto é digitado: tudo é fórmula ligada às abas de dados, ao <b>Critérios RCR</b>, à <b>Engenharia parâmetros</b> e à <b>Operação parâmetros</b>.</p>
+<div class="kpis">
+<div class="kpi"><b>34</b><span>abas, mesma ordem em todas as planilhas</span></div>
+<div class="kpi"><b>21</b><span>indicadores somados na nota</span></div>
+<div class="kpi"><b>10</b><span>pontos no máximo (sem IDA)</span></div>
+<div class="kpi"><b>A ≥ 8 · B ≥ 5,5 · C ≥ 3,5</b><span>limites de classe (Critérios RCR)</span></div>
+</div>
+<div class="mapa" id="mapa" aria-label="Mapa das abas por camada"></div>
+<p class="seta">Clique em uma aba para abrir a ficha dela. Verde: você preenche ou importa. Cinza: cálculo. Ocre: resultado.</p>
+</div>
+</section>
+
+<nav class="idx" aria-label="Seções"><div class="scroll">
+<a href="#como-ler">Como ler</a><a href="#demonstracoes">Demonstrações</a><a href="#engenharia">Engenharia parâmetros (PER × ano)</a><a href="#criterios">Critérios RCR IV</a><a href="#fichas">Abas, uma a uma</a><a href="#cadeias">Do dado à nota</a><a href="#regras">Regras e erros comuns</a>
+</div></nav>
+
+<section class="band" id="como-ler"><div class="wrap">
+<h2>Antes de abrir: as cores das células</h2>
+<p>A regra é uma só: <b>digite apenas nas células de entrada</b>. Se uma fórmula for sobrescrita por um valor, a nota deixa de reagir aos dados e a conferência das abas de resultado acusa "DIFERENTE".</p>
+<div class="leg">
+<span><i style="background:var(--inp)"></i>Entrada: dado da monitoração, do SIR, do Consumidor.gov ou das obras</span>
+<span><i style="background:var(--par)"></i>Parâmetro: regra do contrato ou da Resolução (muda raramente)</span>
+<span><i style="background:var(--frm)"></i>Fórmula: não digitar</span>
+<span><i style="background:var(--res)"></i>Resultado: nível, nota, pontos, classe</span>
+</div>
+<div class="alerta"><b>Números ilustrativos.</b> Todos os exemplos deste manual são da <b>Concessionária exemplo</b>, uma concessão fictícia: níveis, percentuais, minutos, quilômetros, contagens, anos de referência e a nota final (6,140, classe B) servem só para mostrar como as abas se ligam. A lógica de cálculo é a real: nota do nível 1 → 10, 2 → 7, 3 → 4, 4 → 0; pontos = nota ÷ 10 × peso; classe A ≥ 8, B ≥ 5,5, C ≥ 3,5.</div>
+<table class="t stack" style="margin-top:12px"><thead><tr><th>Passo</th><th>O que acontece</th><th>Onde</th></tr></thead><tbody>
+<tr><td>1. Selecionar o cenário</td><td>Define a fonte de critério, os pesos e a origem operacional usados em todo o cálculo.</td><td><a href="#aba-seletores">Seletores</a> B2</td></tr>
+<tr><td>2. Conferir os parâmetros</td><td>Limites de tempo, percentuais, pesos e faixas de nível do contrato e da Resolução RCR 04.</td><td><a href="#aba-operacao-parametros">Operação parâmetros</a>, <a href="#aba-engenharia-parametros">Engenharia parâmetros</a>, <a href="#aba-criterios-rcr">Critérios RCR</a></td></tr>
+<tr><td>3. Preencher ou importar os dados</td><td>Uma linha por medição, placa, dispositivo, OAE, atendimento, reclamação ou obra.</td><td>Abas da camada 1</td></tr>
+<tr><td>4. Recalcular (F9) e conferir</td><td>As abas de cálculo agregam por concessionária e ano; o nível sai em Níveis por cenário.</td><td>Camadas 2 e 3</td></tr>
+<tr><td>5. Ler o resultado</td><td>Nota global e classe, com a coluna "Confere" em OK em todas as linhas.</td><td><a href="#aba-indicadores-do-cenario">Indicadores do cenário</a>, <a href="#aba-quadro-de-notas">Quadro de notas</a></td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band" id="demonstracoes" style="background:var(--card)"><div class="wrap">
+<h2>Demonstrações narradas</h2>
+<p>Cada demonstração abre as abas na ordem em que a informação viaja, mostra onde digitar e o que se recalcula. Toque em <b>Reproduzir com narração</b> para ouvir; o texto aparece embaixo da tela. Os dados e resultados nas telas (níveis, percentuais, nota 6,140, classe B) são ilustrativos, de uma Concessionária exemplo.</p>
+<div class="grid2">
+<div class="player" id="player">
+<div class="xl-top"><span id="pArq">PM - resumida.xlsm</span><span id="pPasso">passo 1</span></div>
+<div class="fbar"><b id="pRef">A1</b><code id="pFx"></code></div>
+<div class="sheet"><table class="xl" id="pTab"></table></div>
+<div class="tabs" id="pAbas"></div>
+<div class="cap" id="pCap" aria-live="polite"></div>
+<div class="ctl">
+<button class="pri" id="bPlay">Reproduzir com narração</button>
+<button id="bAnt">Anterior</button><button id="bProx">Próximo</button>
+<div class="prog"><i id="pProg"></i></div>
+</div>
+</div>
+<div class="demos" id="listaDemos"></div>
+</div>
+</div></section>
+
+<section class="band" id="engenharia"><div class="wrap">
+<h2>Engenharia parâmetros: o PER de cada concessionária, ano a ano</h2>
+<p>Esta aba traduz o PER em números que as fórmulas leem. Cada concessionária tem <b>uma linha por indicador e por ano da concessão</b> (na Concessionária exemplo: 12 indicadores × 30 anos = 360 linhas). O cálculo do cenário procura a linha em que <b>Concessionária = Seletores B9</b>, <b>ano = Níveis por cenário E2</b> e <b>Indicador = nome do Critérios RCR</b>. Se essa linha faltar ou estiver errada, o limite contratual do ano fica vazio ou errado, e o nível do indicador muda.</p>
+<div class="grid2" style="margin-top:14px">
+<div>
+<h3>Como preencher uma linha</h3>
+<table class="t stack"><thead><tr><th>Coluna</th><th>O que vai</th><th>Exemplo (Concessionária exemplo, 11º ano, flecha)</th></tr></thead><tbody id="tabEng"></tbody></table>
+</div>
+<div>
+<h3>A cadeia de dependência</h3>
+<ol style="padding-left:20px;margin:0">
+<li><b>PER</b> da concessionária: o texto do parâmetro e a fase (Trabalhos Iniciais, Recuperação, Manutenção e Conservação) em que vale.</li>
+<li><b>Engenharia parâmetros</b>: uma linha por indicador e ano, com comparação, valor e unidade tirados desse texto, e o texto original em AM.</li>
+<li><b>Critérios RCR</b> coluna AV: mostra o parâmetro do ano em análise (ex.: "&lt;= 7 mm"). Algumas faixas de nível usam esse valor diretamente, como o nível 2 da flecha (limite do PER, ='Engenharia parâmetros'!O124).</li>
+<li><b>Abas de dados</b> do pavimento: coluna "Parâmetro de engenharia (ano da concessão)" (Flecha AB, Trinca AK).</li>
+<li><b>Níveis por cenário</b>: nível, nota e pontos.</li>
+</ol>
+<div class="alerta">O ano conta da data de início da concessão, não do ano civil. Na Concessionária exemplo, o 1º ano começou em 2010 e o 11º corresponde a 2020 (coluna D, Ano de referência). Se um ano da concessão começa em 1º de janeiro, monitorações feitas de 10 a 14 de janeiro já entram nesse novo ano.</div>
+<div class="alerta">Quando o PER muda por termo aditivo, cadastre o novo valor só nos anos a partir da vigência e cite o documento em AL. Não apague os anos anteriores: eles servem às revisões passadas.</div>
+<div class="alerta">Indicador que o PER não exige no ano: H = "Não aplicável", sem valor. O indicador sai do cálculo e o peso do grupo é redistribuído (ex.: IFI).</div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="criterios" style="background:var(--card)"><div class="wrap">
+<h2>Critérios RCR (Anexo IV): como preencher cada campo</h2>
+<p>Cada indicador tem <b>4 linhas, uma por nível</b>. As fórmulas de Níveis por cenário procuram a linha pelo texto da coluna F e tiram a nota do texto da coluna H. Por isso, três campos têm formato obrigatório: <b>E</b> (nome do indicador), <b>F</b> (referência "nome - Nível N") e <b>H</b> (faixa com "nota=").</p>
+<div class="scroll" style="margin-top:12px"><table class="t stack"><thead><tr><th>Coluna</th><th>Campo</th><th>Como preencher</th><th>Exemplo correto</th><th>Erro que quebra a nota</th></tr></thead><tbody id="tabCrit"></tbody></table></div>
+<h3 style="margin-top:24px">Tabela de pesos e limites (colunas AS e AT, linhas 2 a 21)</h3>
+<div class="scroll"><table class="t"><thead><tr><th>Linha</th><th>Premissa (AS)</th><th class="n">Valor (AT)</th><th>Usado em</th></tr></thead><tbody id="tabPesos"></tbody></table></div>
+<div class="alerta">Os 20 nomes de indicador da coluna E precisam ser idênticos em todas as planilhas. Use exatamente a lista abaixo, com algarismo romano, hífen e espaços.</div>
+<p id="listaInd" style="font-size:15px;columns:2 18em;margin-top:10px"></p>
+</div></section>
+
+<section class="band" id="fichas"><div class="wrap">
+<h2>As abas, uma a uma</h2>
+<p>Cada ficha diz o que a aba guarda, quais colunas você preenche, quais são fórmula, de onde vêm os dados e para onde vão. A ordem é a das abas na planilha.</p>
+<div id="listaFichas"></div>
+</div></section>
+
+<section class="band" id="cadeias" style="background:var(--card)"><div class="wrap">
+<h2>Do dado à nota, indicador por indicador</h2>
+<p>Pontos do indicador = nota do nível ÷ 10 × peso. Nota do nível: 1 → 10, 2 → 7, 3 → 4, 4 → 0. O peso vem da coluna AT do Critérios RCR. Quando um grupo é dividido, como o pavimento (2 pontos entre os indicadores com medição) ou as placas (0,5 entre chapa, suporte e retrorreflexão), o peso é dividido pelos indicadores ativos.</p>
+<div class="scroll"><table class="t stack" id="tabCadeias"><thead><tr><th>Indicador</th><th>Você preenche em</th><th>Cálculo intermediário</th><th>Nível em Níveis por cenário</th><th>Peso (Critérios RCR)</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band" id="regras"><div class="wrap">
+<h2>Regras de preenchimento e erros que mudam a nota</h2>
+<table class="t stack"><thead><tr><th>Regra</th><th>Por quê</th><th>Como conferir</th></tr></thead><tbody id="tabRegras"></tbody></table>
+</div></section>
+
+<footer class="band"><div class="wrap">Manual da PM resumida · versão 1 · 07/12/2026 · RodoviaScan IA · JCS Consultorias. Estrutura lida das planilhas validadas; exemplos numéricos ilustrativos de uma Concessionária exemplo.</div></footer>
+
+<script>
+{
+const ABAS=[
+{n:'NBR-14644 - SV - Películas',c:1,t:'p',o:'Tabela da NBR 14644: valor inicial e residual de retrorreflexão por tipo de película (I, II, III, VII, X) e cor.',pre:['A Tipo de película (cor)','C a L valores inicial e residual por tipo'],fx:['M a Q relação residual ÷ inicial'],de:['Norma NBR 14644'],para:['02_Inf_Man_SV - Man. Fisc (valor inicial e mínimo de cada película)'],al:'Só mude se a norma mudar. Um valor errado aqui muda o mínimo de todas as placas.'},
+{n:'Engenharia parâmetros',c:1,t:'p',o:'Premissas de engenharia cadastradas no sistema por concessionária e ano: indicador, condição, percentuais da amostra, comparação e valor (por exemplo IRI, Dadm, flecha, trinca).',pre:['B Concessionária, C Ano da concessão, F Indicador','G a P condição 1 (pista, parcela, percentual, comparação, valor, unidade)','Q a AK condições 2 a 4','AL Observações, AM Texto original'],fx:[],de:['Banco do sistema (premissas cadastradas)'],para:['Critérios RCR (parâmetro de engenharia do ano)','Seletores D3'],al:'Uma linha por indicador e por ano da concessão (1º a 30º). O limite do ano em análise alimenta o Critérios RCR (coluna AV) e as faixas que usam o limite do PER. Veja a seção Engenharia parâmetros (PER × ano). Corrija no cadastro do sistema e gere de novo; não edite só na planilha.'},
+{n:'01 Inf_Man_Pav - IRI SH',c:1,t:'d',o:'Uma linha por segmento homogêneo com o IRI médio do informe de monitoração do pavimento.',pre:['A a O identificação (monitorador, concessionária, ano, data, rodovia, pista, faixa, sentido)','S km_referencial','T Resultado iri_medio (m/km)','AA Observações'],fx:['U a X % da amostra que atende cada nível','Y base válida','Z Nível IRI da população'],de:['Informe de monitoração do pavimento (IRI)','Memória IRI (trecho considerado)'],para:['Níveis por cenário AX (nível IRI)'],al:'O km define se a leitura entra no trecho da Memória IRI. Leitura sem km ou fora do trecho é expurgada.'},
+{n:'Memória IRI',c:2,t:'f',o:'Mostra a regra de cada nível de IRI pela fonte do cenário, o trecho considerado (km inicial e final) e a justificativa dos expurgos.',pre:['B7 km a partir de, D7 até antes do km (só quando há expurgo decidido)','A8 justificativa do expurgo'],fx:['B2 fonte selecionada','B4 SH válidos','B5 Nível IRI','E1 a E4 regras'],de:['Seletores','01 Inf_Man_Pav - IRI SH'],para:['01 Inf_Man_Pav - IRI SH (colunas U a X)'],al:'Mudança de trecho exige decisão registrada (por exemplo, o expurgo das juntas de cabeceira previsto no PER).'},
+{n:'01 Inf_Man_Pav - FWD SH',c:1,t:'d',o:'Deflexão característica (Dc) por segmento, comparada com a deflexão admissível (Dadm).',pre:['A a S identificação e km','T Resultado Dc (×10⁻² mm)','U Previsto Contrato','AB Observações'],fx:['V a Z % por faixa de Dadm','AA Nível'],de:['Informe de deflexão (FWD)'],para:['Níveis por cenário AR'],al:'A Dadm (50 × 10⁻² mm) está nas fórmulas das faixas. Se o contrato tiver outra Dadm, a premissa deve ser corrigida no sistema.'},
+{n:'01 Inf_Man_Pav - Flecha SH',c:1,t:'d',o:'Flecha na trilha de roda por segmento, com as leituras até 7 mm e acima de 7 mm do Verificador.',pre:['A a P identificação e km','Q FL_TRE e R FL_TRI (mm)','T a Y contagem por faixa','AB parâmetro do ano','AC Leituras ≤ 7 mm e AD Leituras > 7 mm'],fx:['Z Nível','AE % de SH que atende'],de:['Informe de flecha'],para:['Níveis por cenário AO'],al:'Com o informe só por faixas, sem a leitura individual, o nível 1 não é verificável. A fórmula atual vai de 3 a 4 (em revisão).'},
+{n:'01 Inf_Man_Pav - IFI SH',c:1,t:'d',o:'Atrito (IFI) por segmento. Vazia quando não há medição no ano.',pre:['A a T identificação e km','U Resultado IFI'],fx:['V a Y faixas','Z Nível'],de:['Informe de atrito'],para:['Níveis por cenário AU'],al:'Sem medição, o IFI sai do cálculo e o peso do pavimento é dividido entre os outros indicadores.'},
+{n:'01 Inf_Man_Pav - Trinca SH',c:1,t:'d',o:'Percentual de área trincada (FC2 + FC3) por segmento.',pre:['A a S identificação, km inicial e final, extensão','T área trincada, U área total','Y FC2 + FC3 (%)','AK parâmetro do ano'],fx:['Z a AH % por faixa','AI Nível','AL a AN SH que atende'],de:['Informe de trincamento'],para:['Níveis por cenário BA'],al:'Informe Y em fração (0,07 = 7%). Digitar 7 em vez de 0,07 joga o segmento para a pior faixa.'},
+{n:'02_Inf_Man_SH - Man. Fisc',c:1,t:'d',o:'Retrorrefletância da sinalização horizontal longitudinal por segmento: bordos e eixos, três estações por linha.',pre:['A a T identificação e segmento','U, AB, AI, AP, AW, BD cores das linhas','W a Y, AD a AF, AK a AM, AR a AT, AY a BA, BF a BH resultados das estações'],fx:['V, AC, AJ, AQ, AX, BE valor mínimo','Z, AG, AN, AU, BB, BI médias','AA, AH, AO, AV, BC, BJ atendido','BK indicador, BL Nível'],de:['Informe de sinalização horizontal'],para:['Cálculo SH componentes'],al:'A cor define o mínimo exigido. Cor em branco deixa o componente sem base válida.'},
+{n:'SH Marcas viárias',c:1,t:'d',o:'Marcas viárias (setas, zebrados, legendas) com medição média e mínimo.',pre:['A a P identificação','U Tipo, V Cor','W Valor mínimo, X Média','AD Concessionária de cálculo, AE Ano'],fx:['AH Resultado da marca','AI a AM contagens e %','AN, AO nível e nota só das marcas','AP, AQ nível e nota do indicador'],de:['Informe de marcas viárias','Critérios RCR'],para:['Cálculo SH componentes','Níveis por cenário (leitura do nível final)'],al:'AD e AE precisam ser iguais à concessionária e ao ano do cenário, senão a marca fica fora da conta.'},
+{n:'Cálculo SH componentes',c:2,t:'f',o:'Junta linhas longitudinais e marcas em componentes e calcula o % que atende por concessionária e ano.',pre:['C Componente e H Linha da origem (vêm do gerador)'],fx:['A, B concessionária e ano','D a G medição, limite, base, conforme','M a R contagens e %','S Nível, T Nota'],de:['02_Inf_Man_SH - Man. Fisc','SH Marcas viárias','Critérios RCR'],para:['Níveis por cenário BG'],al:'Não digite. Se faltar linha, o problema está na aba de dados.'},
+{n:'02_Inf_Man_SV - Man. Fisc',c:1,t:'d',o:'Uma linha por placa: estado da chapa, estado do suporte e até cinco películas com tipo, cor e resultado.',pre:['A a R identificação e código da placa','S a W chapa (material, estado, medidas)','X a Z suporte (material, tipo, estado)','AA Quantidade de películas','AB, AC, AF película 1 (tipo, cor, resultado); idem 2 a 5'],fx:['AD, AE valor inicial e mínimo da NBR','AG, AH abaixo do mínimo e % atingido','BD a BP contagens e níveis de chapa, suporte e película'],de:['Informe de sinalização vertical','NBR-14644 - SV - Películas'],para:['Cálculo SV películas','Níveis por cenário BD, BJ'],al:'Estado da chapa e do suporte só aceitam BOM, REGULAR ou RUIM. Tipo da película sem o prefixo "TIPO" (escreva III, não TIPO III).'},
+{n:'Cálculo SV películas',c:2,t:'f',o:'Uma linha por película medida: % do valor inicial e faixa de nível (75% e 50% do Critérios RCR).',pre:['C Película e K Linha fonte (vêm do gerador)'],fx:['A, B concessionária e ano','D, E valor inicial e medição','F base válida, G %','H a J faixas','P a V totais e %','W Nível, X Nota'],de:['02_Inf_Man_SV - Man. Fisc','Critérios RCR AT14 e AT15'],para:['Níveis por cenário BM'],al:'O nível tem de ser fórmula. Em versões anteriores a coluna Nível chegou a ser digitada; conferir antes de usar.'},
+{n:'03 Inf_Man_OAE - Man. Fisc',c:1,t:'d',o:'Uma linha por ponte ou viaduto com as notas por elemento da inspeção (DNIT 10/2024).',pre:['A a P identificação e nome da OAE','Q Laje, R Vigamento, S Infraestrutura, T Mesoestrutura, U Pista/Acesso (notas de 1 a 5)','AG Nota vigente informada'],fx:['V nota ponderada, W nota mínima','X a Z faixas','AA Nível','AK a AY amostra, % e OAE determinantes'],de:['Informe de OAE','Critérios RCR'],para:['Níveis por cenário AL'],al:'Uma OAE com nota 1 ou 2 força o nível 4. A coluna AX mostra qual OAE determinou o nível.'},
+{n:'04 Inf_Man_Drenagem - Man. Fisc',c:1,t:'d',o:'Uma linha por dispositivo de drenagem: classificação (superficial ou profunda), tipo e estado de conservação.',pre:['A a P identificação e km','Q Classificação Drenagem','R Tipo de OAC','S Identificação','T Estado de conservação (BOM, REGULAR, PRECÁRIO)'],fx:['U a X superficial: contagens e nível','Y a AB profunda: contagens e nível'],de:['Informe de drenagem'],para:['Níveis por cenário AC (profunda) e AF (superficial)'],al:'"Superficial - pontual" entra no % bom da drenagem superficial (decisão registrada).'},
+{n:'Consumidor.gov',c:2,t:'f',o:'Resumo do ano no Consumidor.gov: índice de solução, satisfação, reclamações respondidas e prazo médio.',pre:['C a H monitorador, concessionária, ano, dia da pesquisa','R Observações'],fx:['I total finalizadas','J índice de solução','L satisfação','N respondidas','P prazo médio','K, M, O, Q notas'],de:['Dados brutos Consumidor.gov'],para:['Níveis por cenário K, N, Q, T'],al:'Só a identificação é digitada. Os índices saem dos dados brutos.'},
+{n:'Premissas Consumidor.gov',c:1,t:'p',o:'Diz quais dos 4 subindicadores participam da nota e o peso de cada um.',pre:['C Participa do cálculo (Sim ou Não)','E Origem da configuração'],fx:['D Peso efetivo = 1 ÷ número de "Sim"'],de:['Decisão de premissa'],para:['Níveis por cenário M, P, S, V','Indicadores do cenário J2 a J5'],al:'Na Concessionária exemplo a satisfação está "Não" (sem notas na fonte), e os outros três dividem 1 ponto.'},
+{n:'Dados brutos Consumidor.gov',c:1,t:'d',o:'Uma linha por reclamação exportada do Consumidor.gov.',pre:['A a O protocolo, datas, situação, avaliação, nota, resposta, tempo','W, X período (início inclusivo, fim exclusivo)','Y, Z participante e empresa autorizados'],fx:['P finalizada elegível','Q resolvida','R nota disponível','S respondida','T tempo disponível'],de:['Exportação do Consumidor.gov'],para:['Consumidor.gov'],al:'O período em W e X define o ano. Reclamação fora do período ou cancelada não conta.'},
+{n:'Guincho Leve',c:1,t:'d',o:'Uma linha por acionamento de guincho leve do SIR, com horários de ocorrência, acionamento e chegada.',pre:['B a P identificação, ano, mês, rodovia, sentido, viatura','R Base tempo, S Nº Ocorrência, T Data, U ID, V km, W Viatura','X Hora da Ocorrência, Y Hora do Acionamento, Z Hora da Chegada','AC a AG simultâneo, só apoio, não localizada, condição anormal','BH Observações'],fx:['AH a AJ tempo de chegada','AM, AN limite e % do critério 1','AO atende critério 1','AQ a BG totais do mês','BI, BJ níveis','colunas auxiliares a partir de BT (elegível, competência, minutos)'],de:['SIR (exportação)','Operação parâmetros linha 4'],para:['Memória atendimento mensal'],al:'Ordem por ocorrência e acionamento: a 1ª viatura conta da ocorrência, as seguintes do acionamento; viatura repetida do mesmo tipo é expurgada.'},
+{n:'Guincho Pesado',c:1,t:'d',o:'Igual ao Guincho Leve, para os acionamentos de guincho pesado.',pre:['mesmas colunas do Guincho Leve'],fx:['mesmas fórmulas, com Operação parâmetros linha 5'],de:['SIR (exportação)','Operação parâmetros'],para:['Memória atendimento mensal'],al:'O prazo do guincho pesado segue o PER (na Concessionária exemplo: 10 min em 90% e 20 min nas demais).'},
+{n:'Ambulância tipo C',c:1,t:'d',o:'Igual ao Guincho Leve, para ambulâncias tipo C.',pre:['mesmas colunas do Guincho Leve'],fx:['mesmas fórmulas, com Operação parâmetros linha 2'],de:['SIR (exportação)','Operação parâmetros'],para:['Memória atendimento mensal'],al:'Atendimento médico = média simples das ambulâncias C e D.'},
+{n:'Ambulância tipo D',c:1,t:'d',o:'Igual ao Guincho Leve, para ambulâncias tipo D.',pre:['mesmas colunas do Guincho Leve'],fx:['mesmas fórmulas, com Operação parâmetros linha 3'],de:['SIR (exportação)','Operação parâmetros'],para:['Memória atendimento mensal'],al:'Mês parcial no início do ano: mais de 15 dias usa o 1º mês; menos de 15 começa no seguinte.'},
+{n:'Memória atendimento mensal',c:2,t:'f',o:'Fechamento mês a mês por viatura: base elegível, atendidos no critério 1 e 2, % do mês e nível mensal. Quatro blocos de 12 meses.',pre:['A a E concessionária, ano, modalidade, fonte, mês (vêm do gerador)'],fx:['F base elegível','G atendidos','H critério 1 (%)','I a L critério 2','M resultado do mês','N tempos zero','R a V limites','W nível mensal','Y total bruto'],de:['Guincho Leve, Guincho Pesado, Ambulância tipo C e D','Operação parâmetros'],para:['Memória atendimento (média dos 12 meses)'],al:'Se um mês aparece vazio, falta a competência na aba de dados (coluna de competência).'},
+{n:'Memória atendimento',c:2,t:'f',o:'Resultado anual por viatura: média dos 12 meses e nível (≥ 95% nível 1, ≥ 90% nível 2, ≥ 85% nível 3, abaixo nível 4).',pre:[],fx:['G resultado anual (%)','R nível anual','S nota anual'],de:['Memória atendimento mensal','Operação parâmetros'],para:['Níveis por cenário W (mecânico = média leve e pesado) e Z (médico = média C e D)'],al:'Na Concessionária exemplo: leve 91,40% (nível 2), pesado 62,50%, C 83,60% e D 81,90% (nível 4).'},
+{n:'Operação parâmetros',c:1,t:'p',o:'Regras de tempo do contrato por viatura: limite e % do critério 1, limite e % do critério 2, período de avaliação.',pre:['A a E concessionária, regra, veículo, rodovia, ano','F a J critério 1 (modo, limite em min, sinal, %, sinal)','K a P critério 2','T Descrição contratual','V desconsiderar a 2ª viatura do mesmo tipo','Y1 e Y2 início e fim do período'],fx:[],de:['PER / contrato'],para:['Guincho e Ambulância (AM, AN, AZ, BA)','Memória atendimento mensal e anual'],al:'Y1 e Y2 definem os 12 meses avaliados. Data errada muda a base inteira.'},
+{n:'Pesos obras RCR',c:2,t:'f',o:'Agrupa as obras por tipo e calcula o resultado de cada grupo, com e sem peso, no acumulado e no anual.',pre:['A Tipo de obra','W Unidade física'],fx:['B a G com peso acumulado','I a M contagens','N a P com peso anual','Q a V sem peso'],de:['Cálculo obras RCR','Dados obras RCR'],para:['Cálculo obras RCR (fator do grupo)'],al:'Obra sem fator fica com peso zero e fora do ponderado (aparece em "Obras SEM fator").'},
+{n:'Cálculo obras RCR',c:2,t:'f',o:'Uma linha por obra: fator aplicado, resultado acumulado e anual e contribuição ao ponderado.',pre:[],fx:['A a K espelho de Dados obras RCR','L fator aplicado, M peso válido','O resultado acumulado, Q anual','R cobertura, S peso normalizado','T, U contribuições','W resultado do cenário'],de:['Dados obras RCR','Pesos obras RCR'],para:['Níveis por cenário BP (acumulada) e BS (anual)'],al:'Se R8 > 0 há obra com erro de peso: o nível vira erro de propósito, para não publicar nota errada.'},
+{n:'Dados obras RCR',c:1,t:'d',o:'Uma linha por obra do PER: previsto e executado, anual e acumulado, e o fator de peso.',pre:['A ID, B Concessionária, C Tipo de obra','D Fator explícito','E a H previsto e executado (anual e acumulado)','I Quantidade, J Base de medição','L a Z descrição, situação, IDs, item PER, documento, unidade','AA Fonte do peso, AB Observação'],fx:[],de:['Sistema (relação de obras)','Planilha de obras da concessionária'],para:['Cálculo obras RCR','Pesos obras RCR'],al:'Previsto 0 no ano tira a obra do índice anual. Executado em branco com previsto > 0 deixa o resultado vazio.'},
+{n:'Critérios RCR',c:1,t:'p',o:'Faixas de nível de cada indicador pela fonte (Resolução RCR 04 Anexo IV ou contrato), nota de cada nível e a tabela de pesos (coluna AT).',pre:['A a K ID, fonte, grupo, indicador, referência, regra, faixa textual, peso','L a AM condições 1 a 4','AS, AT premissas de pontuação (pesos, faixas de película, limites de classe)'],fx:['AQ fonte do cenário em análise','AV parâmetro de engenharia do ano'],de:['Resolução RCR 04 Anexo IV','Engenharia parâmetros','Seletores'],para:['Todas as abas de cálculo','Níveis por cenário (notas, pesos e classe)'],al:'E, F e H têm formato obrigatório (nome exato, "nome - Nível N" e "nota=X"). AT2 a AT21 são os pesos e limites da nota. Veja a seção Critérios RCR IV.'},
+{n:'Seletores',c:4,t:'r',o:'Painel do cenário: escolha do cenário e resumo da nota e da classe.',pre:['B2 Cenário em análise (lista)','B7 Modo de classificação','B8 Base dos resultados (texto)','B9 Concessionária','B13 Atualizado em'],fx:['B3 a B6 fonte, pesos, origem','B10 cenários disponíveis','B11 nota, B12 e B14 classe'],de:['Níveis por cenário','Cenários registrados'],para:['Todas as abas que filtram pelo cenário'],al:'B9 tem de ser exatamente o nome da concessionária usado em Níveis por cenário D2.'},
+{n:'Quadro de notas',c:4,t:'r',o:'Quadro para apresentação: nível, nota, peso e pontos de cada indicador, com a nota final e a conferência.',pre:[],fx:['H nível, I pontos ou nota','J peso, K nota ponderada','M classe','L25 confere com a nota global'],de:['Níveis por cenário','Indicadores do cenário','Seletores'],para:['Relatório e apresentação'],al:'L25 deve dizer "CONFERE com a nota global".'},
+{n:'Indicadores do cenário',c:4,t:'r',o:'Os 21 indicadores do cenário com aba de origem, nível, nota, peso, se participa e a conferência linha a linha.',pre:['G Estado do cálculo (texto da memória)','L Participa do cálculo (Sim ou Não), quando é premissa'],fx:['D pontos','H nível, I nota','J peso','N conferência','O OK ou DIFERENTE','D24 nota final, O24 CONFERE'],de:['Níveis por cenário','Critérios RCR','Premissas Consumidor.gov'],para:['Quadro de notas'],al:'Todas as linhas de O em OK (ou "Não se aplica") e O24 em CONFERE antes de publicar.'},
+{n:'Cenários registrados',c:4,t:'r',o:'Lista dos cenários calculados com nota e classe por indicadores e pela RCR 04.',pre:['A Número','C a H descrição do cenário','M Atualizado em'],fx:['B ID','I a L nota e classe'],de:['Níveis por cenário'],para:['Seletores B10'],al:'A PM resumida publicada traz só o cenário escolhido para publicação.'},
+{n:'Níveis por cenário',c:3,t:'f',o:'A linha que decide a nota: para cada indicador, nível, nota do nível e pontos; no fim, a nota global (BV) e a classe (BW).',pre:['A a J chave e descrição do cenário (vêm do gerador)'],fx:['K a BU nível, nota e pontos dos 21 indicadores','BV nota global (soma dos pontos, sem IDA)','BW classe'],de:['Todas as abas de dados e de cálculo','Critérios RCR'],para:['Seletores','Indicadores do cenário','Quadro de notas','Cenários registrados'],al:'Nenhuma célula desta linha pode ser digitada. Um nível digitado aqui desliga o indicador dos dados.'}
+];
+const NOMES={1:'Dados e parâmetros',2:'Cálculo intermediário',3:'Nível e nota',4:'Resultado'};
+const slug=s=>'aba-'+s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const grupos=[
+{t:'Parâmetros',i:'0',f:a=>a.t==='p'},
+{t:'Dados de entrada',i:'1',f:a=>a.t==='d'},
+{t:'Cálculo',i:'2',f:a=>a.c===2},
+{t:'Nível e nota',i:'3',f:a=>a.c===3},
+{t:'Resultado',i:'4',f:a=>a.c===4}];
+document.getElementById('mapa').innerHTML=grupos.map(g=>'<div class="cam"><h3><i>'+g.i+'</i>'+g.t+'</h3>'+ABAS.filter(g.f).map(a=>'<a class="'+(a.c===2||a.c===3?'f':a.c===4?'r':'')+'" href="#'+slug(a.n)+'">'+esc(a.n)+'</a>').join('')+'</div>').join('');
+const tipoTxt={p:'Parâmetro',d:'Dados de entrada',f:'Cálculo',r:'Resultado'};
+const li=xs=>xs.length?'<ul>'+xs.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p>—</p>';
+document.getElementById('listaFichas').innerHTML=ABAS.map((a,k)=>'<article class="ficha" id="'+slug(a.n)+'"><header><h3>'+(k+1)+'. '+esc(a.n)+'</h3><span class="tag">'+tipoTxt[a.t]+'</span></header><p>'+esc(a.o)+'</p><div class="cols"><p><b>Você preenche:</b> '+(a.pre.length?a.pre.map(x=>'<span class="c '+(a.t==='p'?'par':'inp')+'">'+esc(x)+'</span>').join(''):'nada; a aba é só fórmula')+'</p><p><b>Fórmulas (não digitar):</b> '+(a.fx.length?a.fx.map(x=>'<span class="c '+(a.t==='r'?'res':'frm')+'">'+esc(x)+'</span>').join(''):'nenhuma')+'</p></div><div class="flux"><div><h4>Recebe de</h4>'+li(a.de)+'</div><div><h4>Envia para</h4>'+li(a.para)+'</div><div><h4>Cuidado</h4><p style="margin:0">'+esc(a.al)+'</p></div></div><p style="margin:.6em 0 0;font-size:14px"><a href="#mapa">Voltar ao mapa</a></p></article>').join('');
+
+const CAD=[
+['Índice de solução, Reclamações respondidas, Prazo de resposta, Satisfação','Dados brutos Consumidor.gov; Premissas Consumidor.gov (Sim/Não)','Consumidor.gov J, L, N, P','K, N, Q, T','AT13 = 1 ponto, dividido pelos "Sim"'],
+['Atendimento mecânico','Guincho Leve e Guincho Pesado; Operação parâmetros linhas 4 e 5','Memória atendimento mensal → Memória atendimento G2, G3','W (média de leve e pesado)','AT2 = 1'],
+['Atendimento médico','Ambulância tipo C e D; Operação parâmetros linhas 2 e 3','Memória atendimento mensal → Memória atendimento G4, G5','Z (média de C e D)','AT3 = 1'],
+['Drenagem profunda','04 Inf_Man_Drenagem (classificação Profunda)','contagem por estado','AC','AT7 = 0,25'],
+['Drenagem superficial','04 Inf_Man_Drenagem (Superficial e Superficial - pontual)','contagem por estado','AF','AT8 = 0,25'],
+['OAE','03 Inf_Man_OAE (notas por elemento)','nota mínima e % de notas 4 e 5','AL','AT9 = 0,5'],
+['Flecha','01 Inf_Man_Pav - Flecha SH (AC, AD)','AE % de SH que atende','AO','AT4 = 2 ÷ indicadores de pavimento ativos'],
+['FWD','01 Inf_Man_Pav - FWD SH (T)','V a Z faixas de Dadm','AR','AT4 ÷ ativos'],
+['IFI','01 Inf_Man_Pav - IFI SH (U)','faixas de IFI','AU','AT4 ÷ ativos (fora quando sem medição)'],
+['IRI','01 Inf_Man_Pav - IRI SH (S, T); Memória IRI (trecho)','U a Z % por nível','AX','AT4 ÷ ativos'],
+['Trincamento','01 Inf_Man_Pav - Trinca SH (Y)','Z a AN faixas e SH que atende','BA','AT4 ÷ ativos'],
+['Chapa das placas','02_Inf_Man_SV (T Estado da chapa)','BM a BP contagens','BD','AT6 = 0,5 ÷ 3'],
+['Suporte das placas','02_Inf_Man_SV (Z Estado do suporte)','BK, BL','BJ','AT6 ÷ 3'],
+['Retrorreflexão vertical','02_Inf_Man_SV (películas AB, AC, AF…); NBR-14644','Cálculo SV películas (75% e 50% do inicial)','BM','AT6 ÷ 3'],
+['Retrorreflexão horizontal','02_Inf_Man_SH (estações); SH Marcas viárias','Cálculo SH componentes','BG','AT5 = 0,5'],
+['Execução acumulada de obras','Dados obras RCR (G, H, D)','Cálculo obras RCR O, T; Pesos obras RCR','BP','AT11 = 2,5'],
+['Execução anual de obras','Dados obras RCR (E, F)','Cálculo obras RCR Q, U, W13','BS','AT12 = 0,5'],
+['IDA','—','desconsiderado do cálculo','AI','AT10 = 0,25, fora da nota']];
+document.querySelector('#tabCadeias tbody').innerHTML=CAD.map(r=>'<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('');
+
+const REG=[
+['Não digitar sobre fórmulas (células cinza e verdes de resultado)','A nota deixa de seguir os dados. Já houve níveis digitados em Níveis por cenário e nas colunas Nível do SV e do SH.','Indicadores do cenário: coluna O toda em OK e O24 em CONFERE.'],
+['Nome da concessionária idêntico em todas as abas','As fórmulas filtram por concessionária e ano; um espaço ou acento diferente tira a linha da conta.','Seletores B9 = Níveis por cenário D2 = coluna Concessionária das abas de dados.'],
+['Ano da concessão no formato do modelo (11 ou 11º)','As fórmulas tiram o "º" e comparam com o ano do cenário. Ano errado leva o nível a um ano anterior.','Níveis por cenário E2 e coluna Ano Concessão.'],
+['Percentuais em fração onde a coluna pede fração','FC2 + FC3 e similares usam 0,07 para 7%.','Trinca SH: Y entre 0 e 1.'],
+['Estados só com as palavras da lista','BOM, REGULAR, RUIM (placas); BOM, REGULAR, PRECÁRIO (drenagem). Outra palavra não é contada.','Filtro na coluna de estado: sem valores fora da lista.'],
+['Horários completos no atendimento','Sem hora de chegada o atendimento não entra na base; com a hora errada o tempo fica negativo ou zero.','Memória atendimento mensal: coluna N (tempos zero) e base de cada mês.'],
+['Período de avaliação certo em Operação parâmetros Y1 e Y2','Define os 12 meses do atendimento.','Memória atendimento mensal: 12 meses por viatura, sem mês vazio.'],
+['Mudanças de critério só com decisão registrada','Expurgos (como juntas de cabeceira fora do trecho) e premissas (como a satisfação "Não") mudam a nota.','Texto da decisão em Indicadores do cenário G e na memória da aba.'],
+['Recalcular antes de salvar (F9) e reabrir para conferir','Planilhas grandes podem ficar com valores antigos em cache.','Nota de Seletores B11 = Indicadores D24 = Quadro K25.']];
+document.getElementById('tabRegras').innerHTML=REG.map(r=>'<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('');
+
+const ENG=[
+['A','ID do parâmetro','120'],['B','Concessionária, igual a Seletores B9','Concessionária exemplo'],['C','Ano da concessão, de 1º a 30º','11º'],['D','Ano de referência (ano civil em que começa o ano da concessão)','2020'],['E','Fase do PER naquele ano','Man. e Cons.'],
+['F','Indicador, com o mesmo nome da coluna E do Critérios RCR','III - trilha de roda'],['G','Nº da condição (1 a 4)','1'],['H','Situação: Configurada, Não aplicável ou Dadm resolvido do cadastro','Configurada'],['I','Base dos percentuais: Extensão elegível (km) ou Quantidade de itens','Extensão elegível (km)'],
+['J, K','Pista e parcela','Todas as pistas · Principal'],['L, M','Comparação e percentual da amostra','>= 100'],['N, O, P','Comparação, valor e unidade do limite','<= 7 mm'],['Q a AK','Condições 2 a 4, se o PER tiver mais de uma','vazio'],
+['AL','Observações: termo aditivo, decisão, documento SEI','—'],['AM','Texto original do PER (copiar literal)','Ausência de flechas nas trilhas de roda, medidas sob corda de 1,20 m, superiores a 7 mm']];
+document.getElementById('tabEng').innerHTML=ENG.map(r=>'<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('');
+const CRI=[
+['A','ID','Número único da linha','4716','Repetir ID'],
+['B','Fonte','"Nível do subindicador · RCR 04"','Nível do subindicador · RCR 04','—'],
+['C, D','Grupo e Subgrupo','Grupo do Anexo IV e "RCR 04 Anexo IV"','Pavimento · RCR 04 Anexo IV','—'],
+['E','Indicador','Nome exato da lista abaixo','III - trilha de roda','Nome diferente: o indicador some do cálculo'],
+['F','Referência','E + " - Nível " + número de 1 a 4','III - trilha de roda - Nível 2','Sem o espaço, com "nivel" sem acento ou outro traço: o MATCH não acha e o nível fica vazio'],
+['G','Regra','Texto curto da condição','100% dos SH até o limite PER de 7 mm','—'],
+['H','Faixa textual','"Nível N: regra; nota=X", com X = 10, 7, 4 ou 0','Nível 2 · 100% dos SH até o limite PER de 7 mm · nota=7','Sem "nota=" a nota do nível fica vazia; nota trocada muda os pontos'],
+['I','Peso','Peso do subindicador no grupo','0,2','—'],
+['J','Unidade','% , mm, m/km, dias…','%','—'],
+['K','Quantidade de condições','1 a 4','1','Número menor que as condições preenchidas: condição ignorada'],
+['L a R','Condição 1','Grupo, papel da população, percentual, operador do percentual, operador do valor, valor, unidade','100 · = · <= · O124 · mm','Operador invertido (>= no lugar de <=)'],
+['S a AM','Condições 2 a 4','Mesma lógica, quando a regra combina limites (ex.: 90% Dadm < Dc ≤ 100% Dadm)','>= 90 e <= 100 % Dadm','Faixas sobrepostas ou com buraco entre níveis'],
+['AN','Condições originais (JSON)','Gerado pelo sistema','—','Editar à mão'],
+['AQ','Fonte do cenário em análise?','Fórmula (Sim quando Seletores B3 é o Anexo IV)','Sim','Digitar por cima'],
+['AV','Parâmetro de engenharia (ano)','Fórmula que lê a Engenharia parâmetros','<= 7 mm','Vazio: falta a linha do ano na Engenharia parâmetros'],
+['AW a BB','OAE: nota que força nível','Só nas linhas de OAE','nota 1 → nível 4','—']];
+document.getElementById('tabCrit').innerHTML=CRI.map(r=>'<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('');
+const PES=[[2,'Atendimento mecânico','1','Níveis W, Indicadores J6'],[3,'Atendimento médico','1','Níveis Z'],[4,'Pavimento (total dividido entre os indicadores ativos)','2','Flecha, FWD, IFI, IRI, Trinca'],[5,'Sinalização horizontal (retrorreflexão)','0,5','Níveis BI'],[6,'Sinalização vertical (chapa, suporte e retrorreflexão)','0,5','Níveis BF, BL, BO (÷ 3)'],[7,'Drenagem profunda','0,25','Níveis AE'],[8,'Drenagem superficial','0,25','Níveis AH'],[9,'OAE','0,5','Níveis AN'],[10,'IDA (desconsiderado)','0,25','fora da nota'],[11,'Execução acumulada de obras','2,5','Níveis BR'],[12,'Execução anual de obras','0,5','Níveis BU'],[13,'Consumidor.gov (os 4 somam)','1','Premissas Consumidor.gov'],[14,'Película: faixa do nível 1 (% do inicial)','75','Cálculo SV películas'],[15,'Película: faixa do nível 2 (% do inicial)','50','Cálculo SV películas'],[17,'Limite mínimo da classe A','8','Níveis BW'],[18,'Limite mínimo da classe B','5,5','Níveis BW'],[19,'Limite mínimo da classe C','3,5','Níveis BW'],[21,'Pontuação máxima total (sem IDA)','10','Quadro de notas L2']];
+document.getElementById('tabPesos').innerHTML=PES.map(r=>'<tr><td class="n">AT'+r[0]+'</td><td>'+esc(r[1])+'</td><td class="n">'+esc(r[2])+'</td><td>'+esc(r[3])+'</td></tr>').join('');
+const IND=['I - índice de solução','II - satisfação com o atendimento','III - reclamações respondidas','IV - prazo médio de respostas','II - Soc. médico','III - Soc. Mecânico','I - índice de irregularidade longitudinal','II - deflexão característica','III - trilha de roda','IV - International Friction Index (IFI)','V - percentual de trincamento','I - retrorreflexão da sinalização horizontal','II - retrorreflexão da sinalização vertical e aérea','III - estado de conservação do suporte de fixação das placas de sinalização vertical e aérea','IV - estado de conservação da chapa das placas de sinalização vertical e aérea','I - estado de conservação da drenagem superficial','II - estado de conservação da drenagem profunda','IV - OAE','V - IDA','I - Exec. Anual','II - Exec. Acumulada'];
+document.getElementById('listaInd').innerHTML=IND.map(x=>'<span style="display:block">'+esc(x)+'</span>').join('');
+/* ---------- demonstrações ---------- */
+const ABAS_BAR=['Operação parâmetros','Guincho Leve','Memória atendimento mensal','Memória atendimento','Níveis por cenário','Indicadores do cenário','Quadro de notas','Seletores'];
+const D=[
+{t:'Atendimento mecânico: do SIR à nota',s:'Guincho Leve → memórias → Níveis → resultado',p:[
+{a:'Operação parâmetros',ref:'G4',fx:'10',cols:['A','C','F','G','I','M','O'],rows:[['Concessionária','Veículo chave','Modo critério 1','Limite critério 1','Percentual critério 1','Limite critério 2','Percentual critério 2'],['Concessionária exemplo','guincho_leve','maximum_percent','10','90','20','10'],['Concessionária exemplo','guincho_pesado','maximum_percent','10','90','20','10']],cl:['h','par','par'],hl:[1,3],say:'Comece pela aba Operação parâmetros. Na linha do guincho leve, o contrato pede chegada em até 10 minutos em 90 por cento das ocorrências, e até 20 minutos nas demais. Estes valores alimentam todas as fórmulas de tempo. Só mude aqui se o contrato mudar.'},
+{a:'Guincho Leve',ref:'Z3',fx:'21:57',cols:['S','T','W','Y','Z','AH','AO'],rows:[['Nº Ocorrência','Data','Viatura','Hora do Acionamento','Hora da Chegada','Tempo de Chegada','Atende critério 1'],['83','31/05/2021','GL01','22:20','22:20','0:00','0:00'],['81','31/05/2021','GL05','21:56','','',''],['80','31/05/2021','GL01','21:49','21:51','0:03','0:03']],cl:['h','i5f2','i5f2','i5f2'],hl:[2,4],type:'21:57',after:[[2,5,'0:02'],[2,6,'0:02']],say:'Na aba Guincho Leve, cada linha é um acionamento vindo do SIR. Você preenche a ocorrência, a data, a viatura e os horários. Ao digitar a hora da chegada, as colunas cinza calculam sozinhas o tempo de chegada e o teste do critério 1. Não digite nas colunas cinza.'},
+{a:'Memória atendimento mensal',ref:'H2',fx:'=IF(F2,100*G2/F2,"")',cols:['C','E','F','G','H','W'],rows:[['Modalidade','Mês','Base elegível','Atendidos critério 1','Critério 1 (%)','Nível mensal'],['Guincho Leve','2020-06','1840','1702','92,50','2'],['Guincho Leve','2020-07','2010','1795','89,30','3'],['Guincho Leve','2020-08','1950','1820','93,33','2']],cl:['h','f','f','f'],hl:[1,4],say:'A memória mensal fecha cada mês: conta os atendimentos elegíveis e quantos chegaram dentro do limite. Em junho de 2020 foram 1702 de 1840, ou 92,50 por cento. Nada aqui é digitado. Mês vazio significa competência faltando na aba de dados.'},
+{a:'Memória atendimento',ref:'G2',fx:"=AVERAGE('Memória atendimento mensal'!M2:M13)",cols:['C','G','R','S'],rows:[['Modalidade','Resultado anual (%)','Nível anual','Nota anual'],['Guincho Leve','91,40','2','7'],['Guincho Pesado','62,50','4','0'],['Ambulância tipo C','83,60','4','0'],['Ambulância tipo D','81,90','4','0']],cl:['h','f','f','f','f'],hl:[1,1],say:'A memória anual tira a média dos 12 meses de cada viatura e aplica as faixas: 95 por cento ou mais é nível 1, 90 é nível 2, 85 é nível 3, abaixo disso nível 4. O guincho leve fechou em 91,40 por cento, nível 2.'},
+{a:'Níveis por cenário',ref:'W2',fx:"=IF(AVERAGE('Memória atendimento'!G2,'Memória atendimento'!G3)>=95,1,…)",cols:['W','X','Y','Z','AA','AB'],rows:[['Nível · Atendimento mecânico','Nota do nível','Pontos','Nível · Atendimento médico','Nota do nível','Pontos'],['4','0','0','4','0','0']],cl:['h','r'],hl:[1,0],say:'Em Níveis por cenário, o atendimento mecânico usa a média do guincho leve com o pesado: 91,40 e 62,50 dão 76,95 por cento, nível 4, nota zero. O médico usa a média das ambulâncias C e D. Esta linha nunca é digitada.'},
+{a:'Indicadores do cenário',ref:'O6',fx:'=IF(ABS(D6-N6)<0.0001,"OK","DIFERENTE")',cols:['B','D','H','I','J','O'],rows:[['Indicador','Pontos','Nível','Nota','Peso','Confere?'],['Atendimento mecânico','0','4','0','1','OK'],['Atendimento médico','0','4','0','1','OK'],["NOTA FINAL",'6,140','','','10','CONFERE']],cl:['h','r','r','r'],hl:[1,5],say:'Por fim, Indicadores do cenário mostra o nível, a nota, o peso e a conferência de cada indicador. O peso do atendimento mecânico é 1 ponto, da coluna AT do Critérios RCR. Antes de publicar, toda a coluna Confere deve estar em OK, e a nota final em CONFERE.'}]},
+{t:'Pavimento: IRI com trecho e expurgo',s:'IRI SH → Memória IRI → Níveis',p:[
+{a:'01 Inf_Man_Pav - IRI SH',ref:'T2',fx:'1,99',cols:['H','M','S','T','U','V','Z'],rows:[['Rodovia','Sentido','km_referencial','Resultado iri_medio','% nível 1','% nível 2','Nível IRI'],['BR-000','CRESCENTE','105','1,99','12,40','100','2'],['BR-000','CRESCENTE','106','2,31','12,40','100','2'],['BR-000','CRESCENTE','107','2,18','12,40','100','2']],cl:['h','i4f3','i4f3','i4f3'],hl:[1,3],say:'Na aba de IRI, cada linha é um segmento homogêneo. Você preenche a identificação, o quilômetro de referência e o IRI médio em metros por quilômetro. As colunas U a X calculam o percentual que atende cada nível e a coluna Z dá o nível da população.'},
+{a:'Memória IRI',ref:'B7',fx:'105',cols:['A','B','C','D'],rows:[['IRI — população e regras','','','Regra'],['Fonte selecionada','Anexo IV da Resolução RCR 04','','Nível 1: 100% até 2,00'],['Trecho considerado (km a partir de)','105','até antes do km','115'],['Nível IRI','2','','Nível 2: 100% até 2,70']],cl:['h','f','p','f'],hl:[2,1],say:'A Memória IRI guarda o trecho que entra no cálculo. Na Concessionária exemplo, por decisão registrada, só entram os quilômetros 105 a 114: foram expurgadas 30 leituras sem localização e 12 nas juntas da cabeceira, como manda o PER. Mudar o trecho exige decisão registrada.'},
+{a:'Níveis por cenário',ref:'AX2',fx:"='01 Inf_Man_Pav - IRI SH'!Z2",cols:['AX','AY','AZ'],rows:[['Nível · IRI','Nota do nível','Pontos'],['2','7','0,35']],cl:['h','r'],hl:[1,2],say:'O nível 2 vale nota 7. O pavimento tem 2 pontos divididos entre os indicadores com medição. Na Concessionária exemplo são quatro, flecha, deflexão, IRI e trinca, então o IRI vale meio ponto, e 7 dividido por 10 vezes meio dá 0,35 ponto.'}]},
+{t:'PER do ano: Engenharia parâmetros e Critérios RCR',s:'PER → Engenharia → Critérios RCR → Flecha',p:[
+{a:'Engenharia parâmetros',ref:'O124',fx:'7',cols:['B','C','D','F','H','N','O','P'],rows:[['Concessionária','Ano da concessão','Ano de referência','Indicador','Situação','Comparação','Valor','Unidade'],['Concessionária exemplo','10º','2019','III - trilha de roda','Configurada','<=','7','mm'],['Concessionária exemplo','11º','2020','III - trilha de roda','Configurada','<=','','mm'],['Concessionária exemplo','12º','2021','III - trilha de roda','Configurada','<=','7','mm']],cl:['h','par','par','par'],hl:[2,6],type:'7',say:'Na Engenharia parâmetros, cada indicador tem uma linha por ano da concessão. Aqui está a flecha do 11º ano da Concessionária exemplo, que começou em 2020. O PER diz: ausência de flechas superiores a 7 milímetros. Você preenche a comparação, o valor 7 e a unidade, e copia o texto original do PER na coluna AM.'},
+{a:'Critérios RCR',ref:'Q8',fx:"='Engenharia parâmetros'!$O$124",cols:['E','F','H','P','Q','R','AV'],rows:[['Indicador','Referência','Faixa textual','Operador do valor','Valor','Unidade','Parâmetro do ano'],['III - trilha de roda','III - trilha de roda - Nível 1','Nível 1 · 100% dos SH até 5 mm · nota=10','<=','5','mm','<= 7 mm'],['III - trilha de roda','III - trilha de roda - Nível 2','Nível 2 · 100% dos SH até o limite PER · nota=7','<=','7','mm','<= 7 mm']],cl:['h','par','par'],hl:[2,4],say:'No Critérios RCR, cada indicador tem quatro linhas, uma por nível. A coluna F é a chave que as fórmulas procuram: nome do indicador, espaço, hífen, espaço, Nível e o número. A coluna H precisa ter nota igual ao valor. O nível 2 da flecha lê o limite do PER direto da Engenharia parâmetros, e a coluna AV mostra o parâmetro do ano em análise.'},
+{a:'01 Inf_Man_Pav - Flecha SH',ref:'AE2',fx:'=COUNTIF($AD$2:$AD$148,0)/COUNT($AD$2:$AD$148)',cols:['P','AB','AC','AD','AE','Z'],rows:[['km_referencial','Parâmetro do ano','Leituras ≤ 7 mm','Leituras > 7 mm','% de SH que atende','Nível'],['105','<= 7 mm','12','0','84,50%','Nível 4'],['106','<= 7 mm','11','2','','']],cl:['h','i4f2','i4f2'],hl:[1,4],say:'Na aba de flecha, a coluna AB repete o parâmetro do ano, e você preenche as leituras até 7 e acima de 7 milímetros. Na Concessionária exemplo, 84,50 por cento dos segmentos atendem. Como é menos de 95 por cento, o nível é 4. Se a Engenharia parâmetros estiver sem a linha do 11º ano, o parâmetro fica vazio e o nível não se sustenta.'}]},
+{t:'Consumidor.gov: quem participa da nota',s:'Premissas → Consumidor.gov → Níveis',p:[
+{a:'Premissas Consumidor.gov',ref:'C3',fx:'Não',cols:['B','C','D'],rows:[['Subindicador','Participa do cálculo','Peso efetivo'],['Índice de solução','Sim','0,333'],['Satisfação','Não','0'],['Reclamações respondidas','Sim','0,333'],['Prazo de resposta','Sim','0,333']],cl:['h','p','p','p','p'],hl:[2,1],say:'Na aba Premissas Consumidor.gov você diz quais subindicadores participam, com Sim ou Não. O peso efetivo é calculado: o ponto do Consumidor.gov é dividido igualmente entre os que estão com Sim. Na Concessionária exemplo, a satisfação está Não porque a fonte não tem notas de satisfação.'},
+{a:'Consumidor.gov',ref:'J2',fx:"=IF(I2=0,\"\",SUM('Dados brutos Consumidor.gov'!Q2:Q7)/I2)",cols:['I','J','L','N','P'],rows:[['Total finalizadas','Índice de solução','Satisfação','Respondidas','Prazo médio (dias)'],['6','100%','—','100%','4,8']],cl:['h','f'],hl:[1,1],say:'A aba Consumidor.gov resume os dados brutos: 6 reclamações finalizadas, todas resolvidas e respondidas, com prazo médio de 4,8 dias. Você só preenche a identificação. Os índices vêm das reclamações da aba Dados brutos.'},
+{a:'Níveis por cenário',ref:'M2',fx:"=IF('Premissas Consumidor.gov'!C2=\"Não\",0,…L2/10*'Premissas Consumidor.gov'!D2)",cols:['K','L','M','N','P'],rows:[['Nível · Índice de solução','Nota','Pontos','Nível · Satisfação','Pontos · Satisfação'],['1','10','0,333','','0']],cl:['h','r'],hl:[1,2],say:'Com nível 1, nota 10 e peso de um terço, o índice de solução soma 0,333 ponto. A satisfação, marcada Não, soma zero e sai do denominador. A conferência em Indicadores do cenário confirma linha a linha.'}]}
+];
+let di=0,pi=0,tocando=false,timer=null;
+const $=id=>document.getElementById(id);
+const lista=$('listaDemos');
+lista.innerHTML=D.map((d,k)=>'<button data-k="'+k+'"'+(k===0?' class="on"':'')+'>'+esc(d.t)+'<small>'+esc(d.s)+' · '+d.p.length+' passos</small></button>').join('');
+lista.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;parar();di=+b.dataset.k;pi=0;lista.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));render(false)});
+function classe(cl,ci){if(cl==='h')return '';if(cl==='p')return 'par';if(cl==='f')return 'frm';if(cl==='r')return 'res';const m=/^i(\d+)f(\d+)$/.exec(cl);if(m)return ci<+m[1]?'inp':'frm';return ''}
+function render(animar){const d=D[di],p=d.p[pi];$('pPasso').textContent='passo '+(pi+1)+' de '+d.p.length;$('pRef').textContent=p.ref;$('pFx').textContent=p.fx;
+const abas=[...new Set([p.a,...ABAS_BAR])];
+$('pAbas').innerHTML=abas.slice(0,8).map(a=>'<span class="'+(a===p.a?'on':'')+'">'+esc(a)+'</span>').join('');
+const rows=p.rows.map(r=>r.slice());
+if(p.type&&!animar){rows[p.hl[0]][p.hl[1]]=p.type;(p.after||[]).forEach(([r,c,v])=>rows[r][c]=v)}
+desenha(p,rows);$('pCap').textContent=p.say;$('pProg').style.width=((pi+1)/d.p.length*100)+'%';
+if(animar&&p.type){let k=0;const td=()=>$('pTab').rows[p.hl[0]+1].cells[p.hl[1]+1];td().classList.add('tp');const step=()=>{if(!tocando)return;k++;rows[p.hl[0]][p.hl[1]]=p.type.slice(0,k);td().textContent=rows[p.hl[0]][p.hl[1]];if(k<p.type.length)timer=setTimeout(step,220);else{td().classList.remove('tp');setTimeout(()=>{(p.after||[]).forEach(([r,c,v])=>{rows[r][c]=v});desenha(p,rows)},500)}};timer=setTimeout(step,900)}}
+function desenha(p,rows){const t=$('pTab');t.innerHTML='<tr><th></th>'+p.cols.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr>'+rows.map((r,ri)=>'<tr class="'+(p.cl[ri]==='h'?'h':'')+'"><th>'+(ri+1)+'</th>'+r.map((v,ci)=>'<td class="'+classe(p.cl[ri],ci)+(ri===p.hl[0]&&ci===p.hl[1]?' hl':'')+'">'+esc(v)+'</td>').join('')+'</tr>').join('')}
+function voz(txt,fim){try{const s=window.speechSynthesis;if(!s)throw 0;s.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='pt-BR';u.rate=1.02;const v=s.getVoices().find(v=>/pt[-_]BR/i.test(v.lang))||s.getVoices().find(v=>/^pt/i.test(v.lang));if(v)u.voice=v;u.onend=fim;u.onerror=()=>{timer=setTimeout(fim,txt.length*60)};s.speak(u)}catch(e){timer=setTimeout(fim,txt.length*60)}}
+function tocar(){if(!tocando)return;render(true);voz(D[di].p[pi].say,()=>{if(!tocando)return;if(pi<D[di].p.length-1){pi++;timer=setTimeout(tocar,600)}else{parar()}})}
+function parar(){tocando=false;clearTimeout(timer);try{speechSynthesis.cancel()}catch(e){}$('bPlay').textContent='Reproduzir com narração'}
+$('bPlay').addEventListener('click',()=>{if(tocando){parar();render(false);return}tocando=true;$('bPlay').textContent='Pausar';tocar()});
+$('bProx').addEventListener('click',()=>{parar();if(pi<D[di].p.length-1)pi++;render(false)});
+$('bAnt').addEventListener('click',()=>{parar();if(pi>0)pi--;render(false)});
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight'&&document.activeElement.closest('#player')){$('bProx').click()}if(e.key==='ArrowLeft'&&document.activeElement.closest('#player')){$('bAnt').click()}});
+render(false);
+}
+</script>
+</body>
+</html>
