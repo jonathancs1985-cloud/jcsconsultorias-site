@@ -125,7 +125,7 @@ footer{background:var(--asf);color:#c9d3d8;font-size:14px}
 </section>
 
 <nav class="idx" aria-label="Seções"><div class="scroll">
-<a href="#como-ler">Como ler</a><a href="#demonstracoes">Demonstrações</a><a href="#engenharia">Engenharia parâmetros (PER × ano)</a><a href="#criterios">Critérios RCR IV</a><a href="#fichas">Abas, uma a uma</a><a href="#cadeias">Do dado à nota</a><a href="#regras">Regras e erros comuns</a>
+<a href="#como-ler">Como ler</a><a href="#vigentes">Regras em vigor</a><a href="#demonstracoes">Demonstrações</a><a href="#engenharia">Engenharia parâmetros (PER × ano)</a><a href="#criterios">Critérios RCR IV</a><a href="#fichas">Abas, uma a uma</a><a href="#cadeias">Do dado à nota</a><a href="#regras">Regras e erros comuns</a><a href="../pm-completa/">PM completa</a><a href="../power-bi/">Power BI</a>
 </div></nav>
 
 <section class="band" id="como-ler"><div class="wrap">
@@ -148,7 +148,13 @@ footer{background:var(--asf);color:#c9d3d8;font-size:14px}
 </tbody></table>
 </div></section>
 
-<section class="band" id="demonstracoes" style="background:var(--card)"><div class="wrap">
+<section class="band" id="vigentes" style="background:var(--card)"><div class="wrap">
+<h2>Regras de cálculo em vigor</h2>
+<p>Regras usadas nas planilhas do ciclo de 2026, conferidas em 12/12/2026. Uma planilha emitida antes da regra mostra o resultado da época. Confira a data no nome do arquivo.</p>
+<ul><li><b>Limite do pavimento.</b> O limite escrito no PER vem primeiro. O Anexo IV entra quando o contrato não traz limite.</li><li><b>Nível 1 do pavimento.</b> Compara com o limite do ano seguinte do PER. Quando o limite não muda, vale o mais exigente entre as concessões.</li><li><b>Deflexão (FWD).</b> Só entra a medição do mesmo ano do pavimento. Sem ela, o peso é redistribuído. Nunca vira nota zero.</li><li><b>Campanha do informe.</b> A campanha que atravessa dois anos entra inteira, no ano do informe.</li><li><b>Drenagem superficial.</b> Os dispositivos pontuais de superfície entram no percentual de bons.</li><li><b>Peso das obras.</b> Fator D do contrato. Com menos de 90% das obras com peso próprio, e se o resultado ponderado cair no nível 4, todas valem peso 1 naquele período.</li><li><b>Mês parcial de atendimento.</b> Conta um só mês de início: o primeiro, quando restam mais de 15 dias, ou o seguinte.</li><li><b>Origem do atendimento.</b> O SIR é a base. As planilhas do processo SEI servem de comparação.</li><li><b>IDA.</b> Fica fora da soma e aparece à parte.</li></ul>
+</div></section>
+
+<section class="band" id="demonstracoes"><div class="wrap">
 <h2>Demonstrações narradas</h2>
 <p>São 38 demonstrações. As 4 <b>jornadas</b> seguem a informação de aba em aba, do dado à nota. As 34 demonstrações <b>aba por aba</b>, uma para cada aba de dados e cálculo (a Legenda só explica as cores), mostram em 3 a 5 passos para que a aba serve, o que você digita ou importa, o que as fórmulas calculam e para onde vai o resultado, com o cuidado mais comum. Em cada ficha mais abaixo, o botão <b>▶ Ver demonstração</b> abre a demonstração daquela aba. Toque em <b>Reproduzir com narração</b> para ouvir; o texto aparece embaixo da tela. Os dados e resultados nas telas (níveis, percentuais, nota 6,140, classe B) são ilustrativos, de uma Concessionária exemplo.</p>
 <div class="demoWrap">
@@ -219,7 +225,7 @@ footer{background:var(--asf);color:#c9d3d8;font-size:14px}
 <table class="t stack"><thead><tr><th>Regra</th><th>Por quê</th><th>Como conferir</th></tr></thead><tbody id="tabRegras"></tbody></table>
 </div></section>
 
-<footer class="band"><div class="wrap">Manual da PM resumida · versão 1 · 07/12/2026 · RodoviaScan IA · JCS Consultorias. Fórmulas e estrutura do modelo único (PM_RESUMIDA_MODELO_v5); exemplos numéricos ilustrativos de uma Concessionária exemplo.</div></footer>
+<footer class="band"><div class="wrap">Manual da PM resumida · versão 2 · 12/12/2026 · RodoviaScan IA · JCS Consultorias. Fórmulas e estrutura do modelo único (PM_RESUMIDA_MODELO_v5); exemplos numéricos ilustrativos de uma Concessionária exemplo.</div></footer>
 
 <script>
 {
