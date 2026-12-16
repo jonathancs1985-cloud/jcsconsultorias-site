@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Segoe UI, Arial, sans-serif" role="img" aria-label="Pasta do protocolo">
+  <rect width="760" height="330" fill="#ffffff"/>
+  <g font-size="14" fill="#0f172a">
+    <text x="20" y="32" font-weight="700">C11 - Operacional - mensal / 2026_MM /</text>
+    <text x="40" y="62">📄 Ofício … .docx  ·  Produto C11 … .docx  (do usuário)</text>
+    <text x="40" y="86">📊 Anexo I … Anexo VIII (.xlsx)  ·  Relatório C11 - Concessionária.pbix</text>
+    <text x="40" y="110">📁 Anexo III - … (fotos de campo)  ·  📁 Anteriores_AAAAMMDD</text>
+    <text x="40" y="134">🧾 MANIFESTO_SHA256.txt  ·  Protocolo 01 - roteiro SEI.txt</text>
+    <rect x="30" y="152" width="700" height="160" rx="10" fill="#fefce8" stroke="#eab308"/>
+    <text x="50" y="180" font-weight="700">📁 Protocolo 01</text>
+    <text x="70" y="208">✍️ Ofício … .pdf  →  Tipo "Carta"  (assinar antes)</text>
+    <text x="70" y="232">✍️ Produto C11 … .pdf  →  Tipo "Relatório"  (assinar antes)</text>
+    <text x="70" y="256">🗜️ Anexo I … .zip, Anexo II … .zip, …  →  Tipo "Anexo"  (até 400 Mb cada)</text>
+    <text x="70" y="280">🗜️ Anexo III - … _01.zip, _02.zip  →  dividido quando passa do limite</text>
+    <text x="70" y="300" font-size="12" fill="#475569">Só entra o que ainda não foi a um protocolo anterior.</text>
+  </g>
+</svg>
