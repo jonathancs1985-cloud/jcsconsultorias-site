@@ -100,6 +100,7 @@ FORM: diagrama linear rodoviário (1º da lista), encenação "leitura em campo"
     <p>Software próprio, nascido da prática em concessões: inspeção rodoviária com inteligência artificial e comparação de custos de viagem e transporte.</p>
     <ul>
       <li><a href="#rodoviascan">RodoviaScan IA · inspeção rodoviária inteligente</a></li>
+      <li><a href="#contagem-trafego">Contagem de tráfego por vídeo · JCS Veq</a></li>
       <li><a href="#tripcost">TripCost Pro · custos de viagem e transporte</a></li>
     </ul>
   </article>
@@ -314,6 +315,26 @@ FORM: diagrama linear rodoviário (1º da lista), encenação "leitura em campo"
       </figure>
       </div>
     </div>
+    <div class="marcacoes-campo" id="contagem-trafego" aria-labelledby="contagem-trafego-titulo">
+      <h3 id="contagem-trafego-titulo">Contagem de tráfego por vídeo · JCS Veq</h3>
+      <p>A IA identifica cada veículo no vídeo da câmera — carro, moto, ônibus e caminhão —, acompanha a trajetória e conta quem cruza a linha virtual, por sentido. O resultado sai no formato da IPR 723 do DNIT: classes, categorias de pedágio por eixos e rodagem, UCP, intervalos de 15 min, hora de pico e fator horário de pico, com relatório em Word, PDF, Excel e CSV.</p>
+      <p><strong>Exemplo real · 20/11/2026, das 17h às 18h:</strong> câmera fixa a 200 m de uma praça de pedágio, duas linhas virtuais. 1.090 veículos em 59,1 min (893 carros e utilitários, 106 motos, 12 ônibus e 79 caminhões), 8,3% de pesados, 1.153 UCP/h e FHP 0,95. Cada veículo foi conferido pela imagem.</p>
+      <div class="marcacoes-grade">
+      <figure>
+        <img src="assets/img/contagem-linha-virtual.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Quadro da câmera com duas linhas virtuais de contagem, uma em cada pista">
+        <figcaption><strong>Linhas virtuais.</strong> Dois cliques no quadro para cada linha; o veículo conta uma vez, ao cruzar a linha da sua pista.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/contagem-relatorio.webp" width="772" height="396" loading="lazy" decoding="async" alt="Relatório da contagem com indicadores e classificação IPR 723">
+        <figcaption><strong>Relatório IPR 723.</strong> Veículos/h, UCP/h, % de pesados, hora de pico, FHP e classificação DNIT com fator UCP.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/contagem-intervalos.webp" width="772" height="384" loading="lazy" decoding="async" alt="Volume por intervalo de 15 minutos, por sentido e por linha virtual">
+        <figcaption><strong>Intervalos de 15 min e sentidos.</strong> 255, 274, 287 e 274 veículos; 568 chegando à praça e 522 saindo.</figcaption>
+      </figure>
+      </div>
+      <p><a href="#demonstracoes" data-demo="contagem">Experimente a demonstração com estes dados →</a> · <a href="manual/#10-universidade-ia--070-contagem-de-trafego">Passo a passo no manual</a></p>
+    </div>
   </div>
 </section>
 
@@ -367,7 +388,7 @@ FORM: diagrama linear rodoviário (1º da lista), encenação "leitura em campo"
   <div class="secao-in">
     <div class="cabeca">
       <h2 id="demo-titulo">Experimente com dados reais</h2>
-      <p>Seis demonstrações navegáveis, direto no navegador. Os dados de campo, da malha e de pedágios são reais; as telas de fiscalização usam dados simulados quando indicado.</p>
+      <p>Sete demonstrações navegáveis, direto no navegador. Os dados de campo, da malha e de pedágios são reais; as telas de fiscalização usam dados simulados quando indicado.</p>
     </div>
     <div class="demos" data-demos>
       <div class="demo-abas" role="tablist" aria-label="Demonstrações interativas">
@@ -377,6 +398,7 @@ FORM: diagrama linear rodoviário (1º da lista), encenação "leitura em campo"
         <button role="tab" aria-selected="false" data-demo-id="tripcost">Simulador TripCost Pro</button>
         <button role="tab" aria-selected="false" data-demo-id="powerbi">Power BI · pedágios e postos</button>
         <button role="tab" aria-selected="false" data-demo-id="rcr">Classificação RCR 04</button>
+        <button role="tab" aria-selected="false" data-demo-id="contagem">Contagem de tráfego por vídeo</button>
       </div>
       <div class="demo-palco" id="demoPalco">
         <div class="demo-capa" data-capa="artesp" hidden>
@@ -512,6 +534,15 @@ FORM: diagrama linear rodoviário (1º da lista), encenação "leitura em campo"
                 <a class="link-claro" href="demonstracao/e03/index.html" target="_blank" rel="noopener">Abrir em tela cheia ↗</a>
               </section>
             </div>
+          </div>
+        </div>
+        <div class="demo-capa" data-capa="contagem" hidden>
+          <img src="assets/img/contagem-linha-virtual.webp" alt="" loading="lazy" width="1280" height="720">
+          <div>
+            <h3>Contagem de tráfego por vídeo · JCS Veq</h3>
+            <p>Uma hora real de câmera fixa perto de uma praça de pedágio: 1.090 veículos classificados pela IA e conferidos, por sentido e por intervalo, com UCP, hora de pico e fator horário de pico (IPR 723 do DNIT). <strong>Dados anonimizados.</strong></p>
+            <button class="btn btn-verde" data-carregar="demonstracao/contagem-trafego/index.html">Carregar a demonstração</button>
+            <a class="link-claro" href="demonstracao/contagem-trafego/index.html" target="_blank" rel="noopener">Abrir em tela cheia ↗</a>
           </div>
         </div>
         <div class="demo-capa" data-capa="rcr" hidden>
