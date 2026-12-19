@@ -25,7 +25,7 @@ FORM: diagrama linear rodoviário (1º da lista), encenação "leitura em campo"
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,100,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/site.css?v=20261219">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"JCS Consultorias Ltda.","url":"https://jcsconsultorias.com/","logo":"https://jcsconsultorias.com/assets/img/jcs-simbolo.png","email":"jonathan@jcsconsultorias.com","telephone":"+55 61 98185-8578","taxID":"26.378.322/0001-62","address":{"@type":"PostalAddress","addressLocality":"Anápolis","addressRegion":"GO","addressCountry":"BR"},"brand":[{"@type":"Brand","name":"RodoviaScan IA"},{"@type":"Brand","name":"TripCost Pro"}]}
 </script>
@@ -612,14 +612,27 @@ FORM: diagrama linear rodoviário (1º da lista), encenação "leitura em campo"
       <div class="campo-form"><label for="fEmpresa">Empresa ou órgão</label><input id="fEmpresa" name="empresa" autocomplete="organization"></div>
       <div class="campo-form"><label for="fEmail">E-mail</label><input id="fEmail" name="email" type="email" autocomplete="email" required></div>
       <div class="campo-form"><label for="fAssunto">Assunto</label>
-        <select id="fAssunto" name="assunto"><option>Consultoria</option><option>Verificador Independente</option><option>RodoviaScan IA</option><option>TripCost Pro</option><option>Outro assunto</option></select></div>
+        <select id="fAssunto" name="assunto"><option>Consultoria</option><option>Verificador Independente</option><option>RodoviaScan IA</option><option>TripCost Pro</option><option value="chamado">Chamado (service desk)</option><option>Outro assunto</option></select></div>
+      <div class="campo-form largo" id="fSuporte" hidden>
+        <label for="fImpacto">Efeito no seu trabalho</label>
+        <select id="fImpacto" name="impacto"><option value="">Escolha</option><option>Sistema parado</option><option>Erro que impede continuar o uso</option><option>Erro, mas consigo continuar</option><option>Dúvida ou orientação</option><option>Sugestão ou pedido</option></select>
+        <p class="form-nota">Primeira resposta em até 1 hora útil nos dois primeiros casos e em até 6 horas úteis nos demais, em dias úteis, das 8h às 18h (Brasília). Já tem acesso ao RodoviaScan IA? <a href="https://rodoviascan.jcsconsultorias.com/#/chamados" target="_blank" rel="noopener">Abra o chamado dentro do sistema</a> e acompanhe o prazo.</p>
+      </div>
       <div class="campo-form largo"><label for="fMensagem">Mensagem</label><textarea id="fMensagem" name="mensagem" rows="4" required></textarea></div>
       <p class="form-erro" id="formErro" role="alert" hidden></p>
       <div class="form-acoes largo">
         <button class="btn btn-verde" type="submit">Enviar por e-mail</button>
         <button class="btn btn-linha" type="button" id="formWhats">Enviar pelo WhatsApp</button>
       </div>
-      <p class="form-nota largo">A mensagem é aberta no seu aplicativo de e-mail ou no WhatsApp; este site não armazena dados.</p>
+      <div class="form-email largo" id="formEmail" role="status" hidden>
+        <p>Mensagem pronta, ainda não enviada. Se o seu programa de e-mail não abriu, escolha por onde enviar:</p>
+        <div class="form-acoes">
+          <a class="btn btn-linha" id="emailGmail" target="_blank" rel="noopener">Gmail</a>
+          <a class="btn btn-linha" id="emailOutlook" target="_blank" rel="noopener">Outlook</a>
+          <button class="btn btn-linha" type="button" id="emailCopiar">Copiar mensagem</button>
+        </div>
+      </div>
+      <p class="form-nota largo">A mensagem é aberta no seu e-mail ou no WhatsApp, e você confirma o envio; este site não armazena dados.</p>
     </form>
   </div>
 </section>
@@ -632,6 +645,6 @@ FORM: diagrama linear rodoviário (1º da lista), encenação "leitura em campo"
     <p class="rodape-nota">Gestão · Tecnologia · Verificação independente</p>
   </div>
 </footer>
-<script src="assets/js/site.js" defer></script>
+<script src="assets/js/site.js?v=20261219" defer></script>
 </body>
 </html>
