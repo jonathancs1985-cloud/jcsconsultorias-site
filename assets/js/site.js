@@ -171,7 +171,13 @@
   // formulário de contato: abre e-mail ou WhatsApp
   const form = $('#formContato');
   if (form) {
-    const erro = $('#formErro');
+    const erro = $('#formErro'), assunto = $('#fAssunto'), impacto = $('#fImpacto'), caixaEmail = $('#formEmail'), copiar = $('#emailCopiar');
+    const PARA = 'jonathan@jcsconsultorias.com', chamado = () => assunto.value === 'chamado';
+    const ajustar = () => { $('#fSuporte').hidden = !chamado(); };
+    assunto.addEventListener('change', ajustar);
+    addEventListener('pageshow', ajustar); // o navegador pode restaurar o assunto ao voltar
+    ajustar();
+    form.addEventListener('input', () => { caixaEmail.hidden = true; });
     const validar = () => {
       const faltas = [];
       [['fNome', 'nome'], ['fEmail', 'e-mail'], ['fMensagem', 'mensagem']].forEach(([id, rot]) => {
@@ -179,15 +185,27 @@
         c.setAttribute('aria-invalid', ok ? 'false' : 'true');
         if (!ok) faltas.push(rot);
       });
-      if (faltas.length) { erro.hidden = false; erro.textContent = 'Revise: ' + faltas.join(', ') + '. O e-mail precisa ter o formato nome@empresa.com.'; return null; }
+      impacto.setAttribute('aria-invalid', chamado() && !impacto.value ? 'true' : 'false');
+      if (chamado() && !impacto.value) faltas.push('efeito no seu trabalho');
+      if (faltas.length) { caixaEmail.hidden = true; erro.hidden = false; erro.textContent = 'Revise: ' + faltas.join(', ') + '.' + (faltas.includes('e-mail') ? ' O e-mail precisa ter o formato nome@empresa.com.' : ''); return null; }
       erro.hidden = true;
       const v = id => document.getElementById(id).value.trim();
-      return { assunto: v('fAssunto'), texto: `Nome: ${v('fNome')}\nEmpresa: ${v('fEmpresa') || '—'}\nE-mail: ${v('fEmail')}\n\n${v('fMensagem')}` };
+      return { assunto: chamado() ? `CHAMADO · ${impacto.value}` : v('fAssunto'), texto: `Nome: ${v('fNome')}\nEmpresa: ${v('fEmpresa') || '—'}\nE-mail: ${v('fEmail')}\n\n${v('fMensagem')}` };
     };
     form.addEventListener('submit', e => {
       e.preventDefault();
       const d = validar(); if (!d) return;
-      location.href = `mailto:jonathan@jcsconsultorias.com?subject=${encodeURIComponent('Site JCS · ' + d.assunto)}&body=${encodeURIComponent(d.texto)}`;
+      const titulo = 'Site JCS · ' + d.assunto, t = encodeURIComponent(titulo), m = encodeURIComponent(d.texto.replace(/\n/g, '\r\n'));
+      $('#emailGmail').href = `https://mail.google.com/mail/?view=cm&fs=1&to=${PARA}&su=${t}&body=${m}`;
+      $('#emailOutlook').href = `https://outlook.office.com/mail/deeplink/compose?to=${PARA}&subject=${t}&body=${m}`;
+      copiar.dataset.texto = `Para: ${PARA}\nAssunto: ${titulo}\n\n${d.texto}`;
+      copiar.textContent = 'Copiar mensagem';
+      caixaEmail.hidden = false;
+      location.href = `mailto:${PARA}?subject=${t}&body=${m}`; // sem programa de e-mail no computador nada abre: por isso as opções acima
+    });
+    copiar.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(copiar.dataset.texto); copiar.textContent = 'Copiada'; }
+      catch (_) { copiar.textContent = 'Não foi possível copiar'; }
     });
     $('#formWhats').addEventListener('click', () => {
       const d = validar(); if (!d) return;
